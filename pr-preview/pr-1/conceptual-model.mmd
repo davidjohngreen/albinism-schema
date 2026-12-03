@@ -1,0 +1,18 @@
+erDiagram
+    DATASET ||--|{ PARTICIPANT : "contains"
+    DATASET ||--o{ VARIANT : "defines"
+    PARTICIPANT ||--o{ DIAGNOSIS : "has"
+    PARTICIPANT ||--o{ PHENOTYPIC_FEATURE : "has"
+    PARTICIPANT ||--o{ GENOTYPE : "has"
+    PARTICIPANT ||--o{ VISIT : "attends"
+    VISIT ||--|{ MEASUREMENT : "has"
+    GENOTYPE }o--|| VARIANT : "is a call of"
+    DIAGNOSIS }o--|| DISEASE_TERM : "coded as (MONDO)"
+    PHENOTYPIC_FEATURE }o--|| PHENOTYPE_TERM : "coded as (HPO)"
+    PHENOTYPIC_FEATURE }o--o| ANATOMICAL_SITE : "located in (UBERON)"
+    MEASUREMENT }o--o| ANATOMICAL_SITE : "taken at (UBERON)"
+    CURATED_RECORD ||--|| PROVENANCE : "documented by"
+
+    %% CURATED_RECORD (abstract) = Participant, Visit, Diagnosis,
+    %%   PhenotypicFeature, Genotype, Variant.
+    %% Measurements share the provenance of their Visit.
