@@ -3,7 +3,7 @@ id: https://w3id.org/davidjohngreen/albinism-schema
 name: albinism-schema
 title: albinism-schema
 description: |-
-  Albinism diagnostic model.
+  Albinism phenotype and biomarker model (synthetic data only).
 license: Apache-2.0
 see_also:
   - https://davidjohngreen.github.io/albinism-schema
@@ -11,10 +11,7 @@ see_also:
 prefixes:
   albinism_schema: https://w3id.org/davidjohngreen/albinism-schema/
   linkml: https://w3id.org/linkml/
-  biolink: https://w3id.org/biolink/vocab/
   schema: http://schema.org/
-  PATO: http://purl.obolibrary.org/obo/PATO_
-  example: http://www.example.org/rdf#
 default_prefix: albinism_schema
 default_range: string
 
@@ -22,77 +19,58 @@ imports:
   - linkml:types
 
 classes:
+  Dataset:
+    tree_root: true
+    slots:
+      - participants
 
-  NamedThing:
-    description: >-
-      A generic grouping for any identifiable entity
+  Participant:
     slots:
       - id
-      - name
-      - description
-    class_uri: schema:Thing
+      - year_of_birth
+      - sex
+      - visits
 
-  Person:
-    is_a: NamedThing
-    description: >-
-      Represents a Person
+  Visit:
     slots:
-      - primary_email
-      - birth_date
-      - age_in_years
-      - vital_status
-    slot_usage:
-      primary_email:
-        pattern: "^\\S+@[\\S+\\.]+\\S+"
+      - id
+      - visit_date
+      - age_at_visit
+      - measurements
 
-  PersonCollection:
-    tree_root: true
-    description: >-
-      A holder for Person objects
-    attributes:
-      people:
-        range: Person
-        multivalued: true
-        inlined_as_list: true
+  Measurement:
+    slots:
+      - assay
+      - value
+      - unit
+      - method
 
 slots:
   id:
     identifier: true
-    slot_uri: schema:identifier
     range: uriorcurie
-    description: A unique identifier for a thing
-  name:
-    slot_uri: schema:name
-    description: A human-readable name for a thing
-  description:
-    slot_uri: schema:description
-    description: A human-readable description for a thing
-  primary_email:
-    slot_uri: schema:email
-    description: The main email address of a person
-  birth_date:
-    slot_uri: schema:birthDate
-    range: date
-    description: Date on which a person is born
-  age_in_years:
+  participants:
+    range: Participant
+    multivalued: true
+    inlined_as_list: true
+  year_of_birth:
     range: integer
-    description: Number of years since birth
-  vital_status:
-    range: PersonStatus
-    description: living or dead status
-
-enums:
-  PersonStatus:
-    description:
-      The vital status of a person
-    permissible_values:
-      ALIVE:
-        description: the person is living
-        meaning: PATO:0001421
-      DEAD:
-        description: the person is deceased
-        meaning: PATO:0001422
-      UNKNOWN:
-        description: the vital status is not known
-        todos:
-          - map this to an ontology
+  sex:
+    range: string
+  visits:
+    range: Visit
+    multivalued: true
+    inlined_as_list: true
+  visit_date:
+    range: date
+  age_at_visit:
+    range: float
+  measurements:
+    range: Measurement
+    multivalued: true
+    inlined_as_list: true
+  value:
+    range: float
+  assay:
+  unit:
+  method:

@@ -68,19 +68,13 @@ class LinkMLMeta(RootModel):
 
 linkml_meta = LinkMLMeta({'default_prefix': 'albinism_schema',
      'default_range': 'string',
-     'description': 'Albinism diagnostic model.',
+     'description': 'Albinism phenotype and biomarker model (synthetic data only).',
      'id': 'https://w3id.org/davidjohngreen/albinism-schema',
      'imports': ['linkml:types'],
      'license': 'Apache-2.0',
      'name': 'albinism-schema',
-     'prefixes': {'PATO': {'prefix_prefix': 'PATO',
-                           'prefix_reference': 'http://purl.obolibrary.org/obo/PATO_'},
-                  'albinism_schema': {'prefix_prefix': 'albinism_schema',
+     'prefixes': {'albinism_schema': {'prefix_prefix': 'albinism_schema',
                                       'prefix_reference': 'https://w3id.org/davidjohngreen/albinism-schema/'},
-                  'biolink': {'prefix_prefix': 'biolink',
-                              'prefix_reference': 'https://w3id.org/biolink/vocab/'},
-                  'example': {'prefix_prefix': 'example',
-                              'prefix_reference': 'http://www.example.org/rdf#'},
                   'linkml': {'prefix_prefix': 'linkml',
                              'prefix_reference': 'https://w3id.org/linkml/'},
                   'schema': {'prefix_prefix': 'schema',
@@ -89,79 +83,44 @@ linkml_meta = LinkMLMeta({'default_prefix': 'albinism_schema',
      'source_file': 'src/albinism_schema/schema/albinism_schema.yaml',
      'title': 'albinism-schema'} )
 
-class PersonStatus(str, Enum):
-    """
-    The vital status of a person
-    """
-    ALIVE = "ALIVE"
-    """
-    the person is living
-    """
-    DEAD = "DEAD"
-    """
-    the person is deceased
-    """
-    UNKNOWN = "UNKNOWN"
-    """
-    the vital status is not known
-    """
 
-
-
-class NamedThing(ConfiguredBaseModel):
-    """
-    A generic grouping for any identifiable entity
-    """
-    linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({'class_uri': 'schema:Thing',
-         'from_schema': 'https://w3id.org/davidjohngreen/albinism-schema'})
-
-    id: str = Field(default=..., description="""A unique identifier for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing'], 'slot_uri': 'schema:identifier'} })
-    name: Optional[str] = Field(default=None, description="""A human-readable name for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing'], 'slot_uri': 'schema:name'} })
-    description: Optional[str] = Field(default=None, description="""A human-readable description for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing'], 'slot_uri': 'schema:description'} })
-
-
-class Person(NamedThing):
-    """
-    Represents a Person
-    """
-    linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({'from_schema': 'https://w3id.org/davidjohngreen/albinism-schema',
-         'slot_usage': {'primary_email': {'name': 'primary_email',
-                                          'pattern': '^\\S+@[\\S+\\.]+\\S+'}}})
-
-    primary_email: Optional[str] = Field(default=None, description="""The main email address of a person""", json_schema_extra = { "linkml_meta": {'domain_of': ['Person'], 'slot_uri': 'schema:email'} })
-    birth_date: Optional[date] = Field(default=None, description="""Date on which a person is born""", json_schema_extra = { "linkml_meta": {'domain_of': ['Person'], 'slot_uri': 'schema:birthDate'} })
-    age_in_years: Optional[int] = Field(default=None, description="""Number of years since birth""", json_schema_extra = { "linkml_meta": {'domain_of': ['Person']} })
-    vital_status: Optional[PersonStatus] = Field(default=None, description="""living or dead status""", json_schema_extra = { "linkml_meta": {'domain_of': ['Person']} })
-    id: str = Field(default=..., description="""A unique identifier for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing'], 'slot_uri': 'schema:identifier'} })
-    name: Optional[str] = Field(default=None, description="""A human-readable name for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing'], 'slot_uri': 'schema:name'} })
-    description: Optional[str] = Field(default=None, description="""A human-readable description for a thing""", json_schema_extra = { "linkml_meta": {'domain_of': ['NamedThing'], 'slot_uri': 'schema:description'} })
-
-    @field_validator('primary_email')
-    def pattern_primary_email(cls, v):
-        pattern=re.compile(r"^\S+@[\S+\.]+\S+")
-        if isinstance(v, list):
-            for element in v:
-                if isinstance(element, str) and not pattern.search(element):
-                    err_msg = f"Invalid primary_email format: {element}"
-                    raise ValueError(err_msg)
-        elif isinstance(v, str) and not pattern.search(v):
-            err_msg = f"Invalid primary_email format: {v}"
-            raise ValueError(err_msg)
-        return v
-
-
-class PersonCollection(ConfiguredBaseModel):
-    """
-    A holder for Person objects
-    """
+class Dataset(ConfiguredBaseModel):
     linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({'from_schema': 'https://w3id.org/davidjohngreen/albinism-schema',
          'tree_root': True})
 
-    people: Optional[list[Person]] = Field(default=None, json_schema_extra = { "linkml_meta": {'domain_of': ['PersonCollection']} })
+    participants: Optional[list[Participant]] = Field(default=None, json_schema_extra = { "linkml_meta": {'domain_of': ['Dataset']} })
+
+
+class Participant(ConfiguredBaseModel):
+    linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({'from_schema': 'https://w3id.org/davidjohngreen/albinism-schema'})
+
+    id: str = Field(default=..., json_schema_extra = { "linkml_meta": {'domain_of': ['Participant', 'Visit']} })
+    year_of_birth: Optional[int] = Field(default=None, json_schema_extra = { "linkml_meta": {'domain_of': ['Participant']} })
+    sex: Optional[str] = Field(default=None, json_schema_extra = { "linkml_meta": {'domain_of': ['Participant']} })
+    visits: Optional[list[Visit]] = Field(default=None, json_schema_extra = { "linkml_meta": {'domain_of': ['Participant']} })
+
+
+class Visit(ConfiguredBaseModel):
+    linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({'from_schema': 'https://w3id.org/davidjohngreen/albinism-schema'})
+
+    id: str = Field(default=..., json_schema_extra = { "linkml_meta": {'domain_of': ['Participant', 'Visit']} })
+    visit_date: Optional[date] = Field(default=None, json_schema_extra = { "linkml_meta": {'domain_of': ['Visit']} })
+    age_at_visit: Optional[float] = Field(default=None, json_schema_extra = { "linkml_meta": {'domain_of': ['Visit']} })
+    measurements: Optional[list[Measurement]] = Field(default=None, json_schema_extra = { "linkml_meta": {'domain_of': ['Visit']} })
+
+
+class Measurement(ConfiguredBaseModel):
+    linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({'from_schema': 'https://w3id.org/davidjohngreen/albinism-schema'})
+
+    assay: Optional[str] = Field(default=None, json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    value: Optional[float] = Field(default=None, json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    unit: Optional[str] = Field(default=None, json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
+    method: Optional[str] = Field(default=None, json_schema_extra = { "linkml_meta": {'domain_of': ['Measurement']} })
 
 
 # Model rebuild
 # see https://pydantic-docs.helpmanual.io/usage/models/#rebuilding-a-model
-NamedThing.model_rebuild()
-Person.model_rebuild()
-PersonCollection.model_rebuild()
+Dataset.model_rebuild()
+Participant.model_rebuild()
+Visit.model_rebuild()
+Measurement.model_rebuild()

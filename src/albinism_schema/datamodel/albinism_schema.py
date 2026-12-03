@@ -2,7 +2,7 @@
 # Schema: albinism-schema
 #
 # id: https://w3id.org/davidjohngreen/albinism-schema
-# description: Albinism diagnostic model.
+# description: Albinism phenotype and biomarker model (synthetic data only).
 # license: Apache-2.0
 
 import dataclasses
@@ -55,17 +55,14 @@ from rdflib import (
     URIRef
 )
 
-from linkml_runtime.linkml_model.types import Date, Integer, String, Uriorcurie
+from linkml_runtime.linkml_model.types import Date, Float, Integer, String, Uriorcurie
 from linkml_runtime.utils.metamodelcore import URIorCURIE, XSDDate
 
 metamodel_version = "1.12.0"
 version = None
 
 # Namespaces
-PATO = CurieNamespace('PATO', 'http://purl.obolibrary.org/obo/PATO_')
 ALBINISM_SCHEMA = CurieNamespace('albinism_schema', 'https://w3id.org/davidjohngreen/albinism-schema/')
-BIOLINK = CurieNamespace('biolink', 'https://w3id.org/biolink/vocab/')
-EXAMPLE = CurieNamespace('example', 'http://www.example.org/rdf#')
 LINKML = CurieNamespace('linkml', 'https://w3id.org/linkml/')
 SCHEMA = CurieNamespace('schema', 'http://schema.org/')
 DEFAULT_ = ALBINISM_SCHEMA
@@ -74,154 +71,164 @@ DEFAULT_ = ALBINISM_SCHEMA
 # Types
 
 # Class references
-class NamedThingId(URIorCURIE):
+class ParticipantId(URIorCURIE):
     pass
 
 
-class PersonId(NamedThingId):
+class VisitId(URIorCURIE):
     pass
 
 
 @dataclass(repr=False)
-class NamedThing(YAMLRoot):
-    """
-    A generic grouping for any identifiable entity
-    """
+class Dataset(YAMLRoot):
     _inherited_slots: ClassVar[list[str]] = []
 
-    class_class_uri: ClassVar[URIRef] = SCHEMA["Thing"]
-    class_class_curie: ClassVar[str] = "schema:Thing"
-    class_name: ClassVar[str] = "NamedThing"
-    class_model_uri: ClassVar[URIRef] = ALBINISM_SCHEMA.NamedThing
+    class_class_uri: ClassVar[URIRef] = ALBINISM_SCHEMA["Dataset"]
+    class_class_curie: ClassVar[str] = "albinism_schema:Dataset"
+    class_name: ClassVar[str] = "Dataset"
+    class_model_uri: ClassVar[URIRef] = ALBINISM_SCHEMA.Dataset
 
-    id: Union[str, NamedThingId] = None
-    name: Optional[str] = None
-    description: Optional[str] = None
+    participants: Optional[Union[dict[Union[str, ParticipantId], Union[dict, "Participant"]], list[Union[dict, "Participant"]]]] = empty_dict()
 
     def __post_init__(self, *_: str, **kwargs: Any):
-        if self._is_empty(self.id):
-            self.MissingRequiredField("id")
-        if not isinstance(self.id, NamedThingId):
-            self.id = NamedThingId(self.id)
-
-        if self.name is not None and not isinstance(self.name, str):
-            self.name = str(self.name)
-
-        if self.description is not None and not isinstance(self.description, str):
-            self.description = str(self.description)
+        self._normalize_inlined_as_list(slot_name="participants", slot_type=Participant, key_name="id", keyed=True)
 
         super().__post_init__(**kwargs)
 
 
 @dataclass(repr=False)
-class Person(NamedThing):
-    """
-    Represents a Person
-    """
+class Participant(YAMLRoot):
     _inherited_slots: ClassVar[list[str]] = []
 
-    class_class_uri: ClassVar[URIRef] = ALBINISM_SCHEMA["Person"]
-    class_class_curie: ClassVar[str] = "albinism_schema:Person"
-    class_name: ClassVar[str] = "Person"
-    class_model_uri: ClassVar[URIRef] = ALBINISM_SCHEMA.Person
+    class_class_uri: ClassVar[URIRef] = ALBINISM_SCHEMA["Participant"]
+    class_class_curie: ClassVar[str] = "albinism_schema:Participant"
+    class_name: ClassVar[str] = "Participant"
+    class_model_uri: ClassVar[URIRef] = ALBINISM_SCHEMA.Participant
 
-    id: Union[str, PersonId] = None
-    primary_email: Optional[str] = None
-    birth_date: Optional[Union[str, XSDDate]] = None
-    age_in_years: Optional[int] = None
-    vital_status: Optional[Union[str, "PersonStatus"]] = None
+    id: Union[str, ParticipantId] = None
+    year_of_birth: Optional[int] = None
+    sex: Optional[str] = None
+    visits: Optional[Union[dict[Union[str, VisitId], Union[dict, "Visit"]], list[Union[dict, "Visit"]]]] = empty_dict()
 
     def __post_init__(self, *_: str, **kwargs: Any):
         if self._is_empty(self.id):
             self.MissingRequiredField("id")
-        if not isinstance(self.id, PersonId):
-            self.id = PersonId(self.id)
+        if not isinstance(self.id, ParticipantId):
+            self.id = ParticipantId(self.id)
 
-        if self.primary_email is not None and not isinstance(self.primary_email, str):
-            self.primary_email = str(self.primary_email)
+        if self.year_of_birth is not None and not isinstance(self.year_of_birth, int):
+            self.year_of_birth = int(self.year_of_birth)
 
-        if self.birth_date is not None and not isinstance(self.birth_date, XSDDate):
-            self.birth_date = XSDDate(self.birth_date)
+        if self.sex is not None and not isinstance(self.sex, str):
+            self.sex = str(self.sex)
 
-        if self.age_in_years is not None and not isinstance(self.age_in_years, int):
-            self.age_in_years = int(self.age_in_years)
-
-        if self.vital_status is not None and not isinstance(self.vital_status, PersonStatus):
-            self.vital_status = PersonStatus(self.vital_status)
+        self._normalize_inlined_as_list(slot_name="visits", slot_type=Visit, key_name="id", keyed=True)
 
         super().__post_init__(**kwargs)
 
 
 @dataclass(repr=False)
-class PersonCollection(YAMLRoot):
-    """
-    A holder for Person objects
-    """
+class Visit(YAMLRoot):
     _inherited_slots: ClassVar[list[str]] = []
 
-    class_class_uri: ClassVar[URIRef] = ALBINISM_SCHEMA["PersonCollection"]
-    class_class_curie: ClassVar[str] = "albinism_schema:PersonCollection"
-    class_name: ClassVar[str] = "PersonCollection"
-    class_model_uri: ClassVar[URIRef] = ALBINISM_SCHEMA.PersonCollection
+    class_class_uri: ClassVar[URIRef] = ALBINISM_SCHEMA["Visit"]
+    class_class_curie: ClassVar[str] = "albinism_schema:Visit"
+    class_name: ClassVar[str] = "Visit"
+    class_model_uri: ClassVar[URIRef] = ALBINISM_SCHEMA.Visit
 
-    people: Optional[Union[dict[Union[str, PersonId], Union[dict, Person]], list[Union[dict, Person]]]] = empty_dict()
+    id: Union[str, VisitId] = None
+    visit_date: Optional[Union[str, XSDDate]] = None
+    age_at_visit: Optional[float] = None
+    measurements: Optional[Union[Union[dict, "Measurement"], list[Union[dict, "Measurement"]]]] = empty_list()
 
     def __post_init__(self, *_: str, **kwargs: Any):
-        self._normalize_inlined_as_list(slot_name="people", slot_type=Person, key_name="id", keyed=True)
+        if self._is_empty(self.id):
+            self.MissingRequiredField("id")
+        if not isinstance(self.id, VisitId):
+            self.id = VisitId(self.id)
+
+        if self.visit_date is not None and not isinstance(self.visit_date, XSDDate):
+            self.visit_date = XSDDate(self.visit_date)
+
+        if self.age_at_visit is not None and not isinstance(self.age_at_visit, float):
+            self.age_at_visit = float(self.age_at_visit)
+
+        if not isinstance(self.measurements, list):
+            self.measurements = [self.measurements] if self.measurements is not None else []
+        self.measurements = [v if isinstance(v, Measurement) else Measurement(**as_dict(v)) for v in self.measurements]
+
+        super().__post_init__(**kwargs)
+
+
+@dataclass(repr=False)
+class Measurement(YAMLRoot):
+    _inherited_slots: ClassVar[list[str]] = []
+
+    class_class_uri: ClassVar[URIRef] = ALBINISM_SCHEMA["Measurement"]
+    class_class_curie: ClassVar[str] = "albinism_schema:Measurement"
+    class_name: ClassVar[str] = "Measurement"
+    class_model_uri: ClassVar[URIRef] = ALBINISM_SCHEMA.Measurement
+
+    assay: Optional[str] = None
+    value: Optional[float] = None
+    unit: Optional[str] = None
+    method: Optional[str] = None
+
+    def __post_init__(self, *_: str, **kwargs: Any):
+        if self.assay is not None and not isinstance(self.assay, str):
+            self.assay = str(self.assay)
+
+        if self.value is not None and not isinstance(self.value, float):
+            self.value = float(self.value)
+
+        if self.unit is not None and not isinstance(self.unit, str):
+            self.unit = str(self.unit)
+
+        if self.method is not None and not isinstance(self.method, str):
+            self.method = str(self.method)
 
         super().__post_init__(**kwargs)
 
 
 # Enumerations
-class PersonStatus(EnumDefinitionImpl):
-    """
-    The vital status of a person
-    """
-    ALIVE = PermissibleValue(
-        text="ALIVE",
-        description="the person is living",
-        meaning=PATO["0001421"])
-    DEAD = PermissibleValue(
-        text="DEAD",
-        description="the person is deceased",
-        meaning=PATO["0001422"])
-    UNKNOWN = PermissibleValue(
-        text="UNKNOWN",
-        description="the vital status is not known")
 
-    _defn = EnumDefinition(
-        name="PersonStatus",
-        description="The vital status of a person",
-    )
 
 # Slots
 class slots:
     pass
 
-slots.id = Slot(uri=SCHEMA.identifier, name="id", curie=SCHEMA.curie('identifier'),
+slots.id = Slot(uri=ALBINISM_SCHEMA.id, name="id", curie=ALBINISM_SCHEMA.curie('id'),
                    model_uri=ALBINISM_SCHEMA.id, domain=None, range=URIRef)
 
-slots.name = Slot(uri=SCHEMA.name, name="name", curie=SCHEMA.curie('name'),
-                   model_uri=ALBINISM_SCHEMA.name, domain=None, range=Optional[str])
+slots.participants = Slot(uri=ALBINISM_SCHEMA.participants, name="participants", curie=ALBINISM_SCHEMA.curie('participants'),
+                   model_uri=ALBINISM_SCHEMA.participants, domain=None, range=Optional[Union[dict[Union[str, ParticipantId], Union[dict, Participant]], list[Union[dict, Participant]]]])
 
-slots.description = Slot(uri=SCHEMA.description, name="description", curie=SCHEMA.curie('description'),
-                   model_uri=ALBINISM_SCHEMA.description, domain=None, range=Optional[str])
+slots.year_of_birth = Slot(uri=ALBINISM_SCHEMA.year_of_birth, name="year_of_birth", curie=ALBINISM_SCHEMA.curie('year_of_birth'),
+                   model_uri=ALBINISM_SCHEMA.year_of_birth, domain=None, range=Optional[int])
 
-slots.primary_email = Slot(uri=SCHEMA.email, name="primary_email", curie=SCHEMA.curie('email'),
-                   model_uri=ALBINISM_SCHEMA.primary_email, domain=None, range=Optional[str])
+slots.sex = Slot(uri=ALBINISM_SCHEMA.sex, name="sex", curie=ALBINISM_SCHEMA.curie('sex'),
+                   model_uri=ALBINISM_SCHEMA.sex, domain=None, range=Optional[str])
 
-slots.birth_date = Slot(uri=SCHEMA.birthDate, name="birth_date", curie=SCHEMA.curie('birthDate'),
-                   model_uri=ALBINISM_SCHEMA.birth_date, domain=None, range=Optional[Union[str, XSDDate]])
+slots.visits = Slot(uri=ALBINISM_SCHEMA.visits, name="visits", curie=ALBINISM_SCHEMA.curie('visits'),
+                   model_uri=ALBINISM_SCHEMA.visits, domain=None, range=Optional[Union[dict[Union[str, VisitId], Union[dict, Visit]], list[Union[dict, Visit]]]])
 
-slots.age_in_years = Slot(uri=ALBINISM_SCHEMA.age_in_years, name="age_in_years", curie=ALBINISM_SCHEMA.curie('age_in_years'),
-                   model_uri=ALBINISM_SCHEMA.age_in_years, domain=None, range=Optional[int])
+slots.visit_date = Slot(uri=ALBINISM_SCHEMA.visit_date, name="visit_date", curie=ALBINISM_SCHEMA.curie('visit_date'),
+                   model_uri=ALBINISM_SCHEMA.visit_date, domain=None, range=Optional[Union[str, XSDDate]])
 
-slots.vital_status = Slot(uri=ALBINISM_SCHEMA.vital_status, name="vital_status", curie=ALBINISM_SCHEMA.curie('vital_status'),
-                   model_uri=ALBINISM_SCHEMA.vital_status, domain=None, range=Optional[Union[str, "PersonStatus"]])
+slots.age_at_visit = Slot(uri=ALBINISM_SCHEMA.age_at_visit, name="age_at_visit", curie=ALBINISM_SCHEMA.curie('age_at_visit'),
+                   model_uri=ALBINISM_SCHEMA.age_at_visit, domain=None, range=Optional[float])
 
-slots.personCollection__people = Slot(uri=ALBINISM_SCHEMA.people, name="personCollection__people", curie=ALBINISM_SCHEMA.curie('people'),
-                   model_uri=ALBINISM_SCHEMA.personCollection__people, domain=None, range=Optional[Union[dict[Union[str, PersonId], Union[dict, Person]], list[Union[dict, Person]]]])
+slots.measurements = Slot(uri=ALBINISM_SCHEMA.measurements, name="measurements", curie=ALBINISM_SCHEMA.curie('measurements'),
+                   model_uri=ALBINISM_SCHEMA.measurements, domain=None, range=Optional[Union[Union[dict, Measurement], list[Union[dict, Measurement]]]])
 
-slots.Person_primary_email = Slot(uri=SCHEMA.email, name="Person_primary_email", curie=SCHEMA.curie('email'),
-                   model_uri=ALBINISM_SCHEMA.Person_primary_email, domain=Person, range=Optional[str],
-                   pattern=re.compile(r'^\S+@[\S+\.]+\S+'))
+slots.value = Slot(uri=ALBINISM_SCHEMA.value, name="value", curie=ALBINISM_SCHEMA.curie('value'),
+                   model_uri=ALBINISM_SCHEMA.value, domain=None, range=Optional[float])
+
+slots.assay = Slot(uri=ALBINISM_SCHEMA.assay, name="assay", curie=ALBINISM_SCHEMA.curie('assay'),
+                   model_uri=ALBINISM_SCHEMA.assay, domain=None, range=Optional[str])
+
+slots.unit = Slot(uri=ALBINISM_SCHEMA.unit, name="unit", curie=ALBINISM_SCHEMA.curie('unit'),
+                   model_uri=ALBINISM_SCHEMA.unit, domain=None, range=Optional[str])
+
+slots.method = Slot(uri=ALBINISM_SCHEMA.method, name="method", curie=ALBINISM_SCHEMA.curie('method'),
+                   model_uri=ALBINISM_SCHEMA.method, domain=None, range=Optional[str])
