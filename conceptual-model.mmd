@@ -1,42 +1,18 @@
 erDiagram
+    DATASET ||--|{ PARTICIPANT : "contains"
+    DATASET ||--o{ VARIANT : "defines"
     PARTICIPANT ||--o{ DIAGNOSIS : "has"
     PARTICIPANT ||--o{ PHENOTYPIC_FEATURE : "has"
-    PARTICIPANT ||--o{ VISIT : "attends"
-    VISIT ||--o{ MEASUREMENT : "has"
     PARTICIPANT ||--o{ GENOTYPE : "has"
+    PARTICIPANT ||--o{ VISIT : "attends"
+    VISIT ||--|{ MEASUREMENT : "has"
+    GENOTYPE }o--|| VARIANT : "is a call of"
     DIAGNOSIS }o--|| DISEASE_TERM : "coded as (MONDO)"
     PHENOTYPIC_FEATURE }o--|| PHENOTYPE_TERM : "coded as (HPO)"
     PHENOTYPIC_FEATURE }o--o| ANATOMICAL_SITE : "located in (UBERON)"
-    MEASUREMENT }o--|| ANATOMICAL_SITE : "taken at"
-    GENOTYPE }o--|| VARIANT : "is a call of"
-    CURATED_RECORD }o--|| PROVENANCE : "documented by"
+    MEASUREMENT }o--o| ANATOMICAL_SITE : "taken at (UBERON)"
+    CURATED_RECORD ||--|| PROVENANCE : "documented by"
 
-    %% CURATED_RECORD (abstract) = Participant, Visit, Diagnosis, PhenotypicFeature,
-    %%                             Measurement, Genotype, Variant
-
-    MEASUREMENT {
-        string assay "what was measured, e.g. visual acuity"
-        float value
-        string unit "e.g. logMAR, micrometre"
-        string method "e.g. ETDRS chart, OCT"
-    }
-    GENOTYPE {
-        string zygosity "heterozygous / homozygous"
-    }
-    VARIANT {
-        string hgvs
-        string gene
-        string acmg_class
-    }
-    PROVENANCE {
-        string source
-        string curator
-        date date
-        string evidence
-    }
-
-    VISIT {
-        date visit_date
-        string site
-        float age_at_visit
-    }
+    %% CURATED_RECORD (abstract) = Participant, Visit, Diagnosis,
+    %%   PhenotypicFeature, Genotype, Variant.
+    %% Measurements share the provenance of their Visit.

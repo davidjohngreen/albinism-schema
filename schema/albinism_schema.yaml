@@ -1,9 +1,15 @@
 name: albinism-schema
-description: Albinism phenotype and biomarker model (synthetic data only).
-title: albinism-schema
+description: 'A LinkML schema for harmonised albinism phenotype, biomarker and genotype
+  data.
+
+  Diseases are bound to MONDO, phenotypes to HPO, anatomy to UBERON, units to UO,
+
+  zygosity to GENO, evidence to ECO and genes to HGNC. All example data are synthetic.'
+title: Albinism phenotype and biomarker schema
 see_also:
 - https://davidjohngreen.github.io/albinism-schema
 id: https://w3id.org/davidjohngreen/albinism-schema
+version: 0.1.0
 imports:
 - linkml:types
 license: Apache-2.0
@@ -17,6 +23,36 @@ prefixes:
   schema:
     prefix_prefix: schema
     prefix_reference: http://schema.org/
+  prov:
+    prefix_prefix: prov
+    prefix_reference: http://www.w3.org/ns/prov#
+  dcterms:
+    prefix_prefix: dcterms
+    prefix_reference: http://purl.org/dc/terms/
+  MONDO:
+    prefix_prefix: MONDO
+    prefix_reference: http://purl.obolibrary.org/obo/MONDO_
+  HP:
+    prefix_prefix: HP
+    prefix_reference: http://purl.obolibrary.org/obo/HP_
+  UBERON:
+    prefix_prefix: UBERON
+    prefix_reference: http://purl.obolibrary.org/obo/UBERON_
+  UO:
+    prefix_prefix: UO
+    prefix_reference: http://purl.obolibrary.org/obo/UO_
+  GENO:
+    prefix_prefix: GENO
+    prefix_reference: http://purl.obolibrary.org/obo/GENO_
+  ECO:
+    prefix_prefix: ECO
+    prefix_reference: http://purl.obolibrary.org/obo/ECO_
+  PATO:
+    prefix_prefix: PATO
+    prefix_reference: http://purl.obolibrary.org/obo/PATO_
+  HGNC:
+    prefix_prefix: HGNC
+    prefix_reference: http://identifiers.org/hgnc/
 default_prefix: albinism_schema
 default_range: string
 types:
@@ -288,52 +324,510 @@ types:
     base: str
     uri: xsd:string
     repr: str
+enums:
+  AlbinismDiseaseEnum:
+    name: AlbinismDiseaseEnum
+    definition_uri: https://w3id.org/davidjohngreen/albinism-schema/AlbinismDiseaseEnum
+    description: Albinism subtypes, bound to MONDO.
+    from_schema: https://w3id.org/davidjohngreen/albinism-schema
+    permissible_values:
+      OCA1A:
+        text: OCA1A
+        meaning: MONDO:0008745
+        title: oculocutaneous albinism type 1A
+      OCA1B:
+        text: OCA1B
+        meaning: MONDO:0011749
+        title: oculocutaneous albinism type 1B
+      OCA2:
+        text: OCA2
+        meaning: MONDO:0008746
+        title: oculocutaneous albinism type 2
+      OCA3:
+        text: OCA3
+        meaning: MONDO:0008747
+        title: oculocutaneous albinism type 3
+      OCA4:
+        text: OCA4
+        meaning: MONDO:0011683
+        title: oculocutaneous albinism type 4
+      OA1:
+        text: OA1
+        meaning: MONDO:0021019
+        title: X-linked recessive ocular albinism
+      OCA_unspecified:
+        text: OCA_unspecified
+        description: Use when the subtype is not known (broader term).
+        meaning: MONDO:0018910
+        title: oculocutaneous albinism
+  AlbinismPhenotypeEnum:
+    name: AlbinismPhenotypeEnum
+    definition_uri: https://w3id.org/davidjohngreen/albinism-schema/AlbinismPhenotypeEnum
+    description: Curated subset of HPO terms used in albinism. All must sit under
+      Phenotypic abnormality (HP:0000118); see EyePhenotypeDynamicEnum.
+    from_schema: https://w3id.org/davidjohngreen/albinism-schema
+    permissible_values:
+      foveal_hypoplasia:
+        text: foveal_hypoplasia
+        meaning: HP:0007750
+        title: Hypoplasia of the fovea
+      nystagmus:
+        text: nystagmus
+        meaning: HP:0000639
+        title: Nystagmus
+      iris_transillumination_defect:
+        text: iris_transillumination_defect
+        meaning: HP:0012805
+        title: Iris transillumination defect
+      fundus_hypopigmentation:
+        text: fundus_hypopigmentation
+        meaning: HP:0007894
+        title: Fundus hypopigmentation
+      reduced_visual_acuity:
+        text: reduced_visual_acuity
+        meaning: HP:0007663
+        title: Reduced visual acuity
+      strabismus:
+        text: strabismus
+        meaning: HP:0000486
+        title: Strabismus
+      photophobia:
+        text: photophobia
+        meaning: HP:0000613
+        title: Photophobia
+      optic_nerve_misrouting:
+        text: optic_nerve_misrouting
+        meaning: HP:0025551
+        title: Optic nerve misrouting
+      skin_hypopigmentation:
+        text: skin_hypopigmentation
+        meaning: HP:0001010
+        title: Hypopigmentation of the skin
+      hair_hypopigmentation:
+        text: hair_hypopigmentation
+        meaning: HP:0005599
+        title: Hypopigmentation of hair
+  EyePhenotypeDynamicEnum:
+    name: EyePhenotypeDynamicEnum
+    definition_uri: https://w3id.org/davidjohngreen/albinism-schema/EyePhenotypeDynamicEnum
+    description: 'Dynamic enum: any descendant of Abnormality of the eye. Not used
+      as a range yet, because linkml-validate cannot expand it without an ontology
+      backend; scripts/check_terms.py enforces the same rule for the static enum.'
+    from_schema: https://w3id.org/davidjohngreen/albinism-schema
+    reachable_from:
+      source_ontology: obo:hp
+      source_nodes:
+      - HP:0000478
+      relationship_types:
+      - rdfs:subClassOf
+      include_self: false
+  AnatomyEnum:
+    name: AnatomyEnum
+    definition_uri: https://w3id.org/davidjohngreen/albinism-schema/AnatomyEnum
+    description: Anatomical sites, bound to UBERON.
+    from_schema: https://w3id.org/davidjohngreen/albinism-schema
+    permissible_values:
+      fovea_centralis:
+        text: fovea_centralis
+        meaning: UBERON:0001786
+      macula_lutea:
+        text: macula_lutea
+        meaning: UBERON:0000053
+      retina:
+        text: retina
+        meaning: UBERON:0000966
+      iris:
+        text: iris
+        meaning: UBERON:0001769
+      eye:
+        text: eye
+        meaning: UBERON:0000970
+      optic_chiasma:
+        text: optic_chiasma
+        meaning: UBERON:0000959
+      skin_of_body:
+        text: skin_of_body
+        meaning: UBERON:0002097
+      hair:
+        text: hair
+        meaning: UBERON:0001037
+        title: strand of hair
+  AssayEnum:
+    name: AssayEnum
+    definition_uri: https://w3id.org/davidjohngreen/albinism-schema/AssayEnum
+    description: 'Assays measured. Local terms: no suitable assay term was found in
+      the ontologies checked (see docs/decisions/0002-assay-terms.md).'
+    from_schema: https://w3id.org/davidjohngreen/albinism-schema
+    permissible_values:
+      visual_acuity:
+        text: visual_acuity
+        description: Best-corrected distance visual acuity.
+      foveal_pit_depth:
+        text: foveal_pit_depth
+        description: Depth of the foveal pit measured on OCT.
+      foveal_hypoplasia_grade:
+        text: foveal_hypoplasia_grade
+        description: Structural grade of foveal hypoplasia on OCT (0 = normal, 1-4).
+  UnitEnum:
+    name: UnitEnum
+    definition_uri: https://w3id.org/davidjohngreen/albinism-schema/UnitEnum
+    description: Units of measurement, bound to UO where a term exists.
+    from_schema: https://w3id.org/davidjohngreen/albinism-schema
+    permissible_values:
+      logMAR:
+        text: logMAR
+        description: 'Logarithm of the minimum angle of resolution. Local term: not
+          in UO (see docs/decisions/0001-logmar-unit.md).'
+      micrometre:
+        text: micrometre
+        meaning: UO:0000017
+        title: micrometer
+      grade:
+        text: grade
+        description: Ordinal grade, recorded as a dimensionless value.
+        meaning: UO:0000186
+        title: dimensionless unit
+  LateralityEnum:
+    name: LateralityEnum
+    definition_uri: https://w3id.org/davidjohngreen/albinism-schema/LateralityEnum
+    description: Which eye a measurement refers to.
+    from_schema: https://w3id.org/davidjohngreen/albinism-schema
+    permissible_values:
+      left:
+        text: left
+      right:
+        text: right
+      both:
+        text: both
+  SexEnum:
+    name: SexEnum
+    definition_uri: https://w3id.org/davidjohngreen/albinism-schema/SexEnum
+    description: Sex recorded for the participant, bound to PATO.
+    from_schema: https://w3id.org/davidjohngreen/albinism-schema
+    permissible_values:
+      female:
+        text: female
+        meaning: PATO:0000383
+      male:
+        text: male
+        meaning: PATO:0000384
+      unknown:
+        text: unknown
+  ZygosityEnum:
+    name: ZygosityEnum
+    definition_uri: https://w3id.org/davidjohngreen/albinism-schema/ZygosityEnum
+    description: Zygosity of a genotype call, bound to GENO.
+    from_schema: https://w3id.org/davidjohngreen/albinism-schema
+    permissible_values:
+      heterozygous:
+        text: heterozygous
+        meaning: GENO:0000135
+      homozygous:
+        text: homozygous
+        meaning: GENO:0000136
+      hemizygous:
+        text: hemizygous
+        meaning: GENO:0000134
+  GeneEnum:
+    name: GeneEnum
+    definition_uri: https://w3id.org/davidjohngreen/albinism-schema/GeneEnum
+    description: Albinism genes, bound to HGNC.
+    from_schema: https://w3id.org/davidjohngreen/albinism-schema
+    permissible_values:
+      TYR:
+        text: TYR
+        meaning: HGNC:12442
+      OCA2:
+        text: OCA2
+        meaning: HGNC:8101
+      TYRP1:
+        text: TYRP1
+        meaning: HGNC:12450
+      SLC45A2:
+        text: SLC45A2
+        meaning: HGNC:16472
+      GPR143:
+        text: GPR143
+        meaning: HGNC:20145
+  AcmgClassificationEnum:
+    name: AcmgClassificationEnum
+    definition_uri: https://w3id.org/davidjohngreen/albinism-schema/AcmgClassificationEnum
+    description: ACMG/AMP 2015 five-tier variant classification.
+    from_schema: https://w3id.org/davidjohngreen/albinism-schema
+    permissible_values:
+      pathogenic:
+        text: pathogenic
+      likely_pathogenic:
+        text: likely_pathogenic
+      uncertain_significance:
+        text: uncertain_significance
+      likely_benign:
+        text: likely_benign
+      benign:
+        text: benign
+  SourceTypeEnum:
+    name: SourceTypeEnum
+    definition_uri: https://w3id.org/davidjohngreen/albinism-schema/SourceTypeEnum
+    description: Kind of source document a record was curated from.
+    from_schema: https://w3id.org/davidjohngreen/albinism-schema
+    permissible_values:
+      clinic_letter:
+        text: clinic_letter
+      genetic_test_report:
+        text: genetic_test_report
+      imaging_report:
+        text: imaging_report
+      llm_proposal_reviewed:
+        text: llm_proposal_reviewed
+        description: Proposed by an LLM from a free-text note, then reviewed by a
+          curator.
+  EvidenceEnum:
+    name: EvidenceEnum
+    definition_uri: https://w3id.org/davidjohngreen/albinism-schema/EvidenceEnum
+    description: Evidence type, bound to ECO.
+    from_schema: https://w3id.org/davidjohngreen/albinism-schema
+    permissible_values:
+      physical_examination:
+        text: physical_examination
+        meaning: ECO:0001246
+        title: physical examination evidence used in manual assertion
+      imaging:
+        text: imaging
+        meaning: ECO:0001256
+        title: imaging assay evidence used in manual assertion
+      sequencing:
+        text: sequencing
+        meaning: ECO:0007732
+        title: sequencing assay evidence used in manual assertion
+      author_statement:
+        text: author_statement
+        meaning: ECO:0000302
+        title: author statement used in manual assertion
+      curator_inference:
+        text: curator_inference
+        meaning: ECO:0000305
+        title: curator inference used in manual assertion
 slots:
   id:
     name: id
     definition_uri: https://w3id.org/davidjohngreen/albinism-schema/id
+    description: Unique identifier (a CURIE) for the record.
     from_schema: https://w3id.org/davidjohngreen/albinism-schema
-    slot_uri: albinism_schema:id
+    mappings:
+    - schema:identifier
+    slot_uri: schema:identifier
     identifier: true
     owner: Visit
     domain_of:
+    - Dataset
     - Participant
+    - Variant
     - Visit
     range: uriorcurie
     required: true
+  title:
+    name: title
+    definition_uri: https://w3id.org/davidjohngreen/albinism-schema/title
+    description: Human-readable title of the dataset.
+    from_schema: https://w3id.org/davidjohngreen/albinism-schema
+    mappings:
+    - dcterms:title
+    slot_uri: dcterms:title
+    owner: Dataset
+    domain_of:
+    - Dataset
+    range: string
+  schema_version:
+    name: schema_version
+    definition_uri: https://w3id.org/davidjohngreen/albinism-schema/schema_version
+    description: Version of this schema that the data were curated against.
+    from_schema: https://w3id.org/davidjohngreen/albinism-schema
+    slot_uri: albinism_schema:schema_version
+    owner: Dataset
+    domain_of:
+    - Dataset
+    range: string
+    required: true
+    pattern: ^\d+\.\d+\.\d+$
   participants:
     name: participants
     definition_uri: https://w3id.org/davidjohngreen/albinism-schema/participants
+    description: Participants in the dataset.
     from_schema: https://w3id.org/davidjohngreen/albinism-schema
     slot_uri: albinism_schema:participants
     owner: Dataset
     domain_of:
     - Dataset
     range: Participant
+    required: true
     multivalued: true
     inlined: true
     inlined_as_list: true
+  variants:
+    name: variants
+    definition_uri: https://w3id.org/davidjohngreen/albinism-schema/variants
+    description: Shared list of variants; genotypes refer to these by ID.
+    from_schema: https://w3id.org/davidjohngreen/albinism-schema
+    slot_uri: albinism_schema:variants
+    owner: Dataset
+    domain_of:
+    - Dataset
+    range: Variant
+    multivalued: true
+    inlined: true
+    inlined_as_list: true
+  provenance:
+    name: provenance
+    definition_uri: https://w3id.org/davidjohngreen/albinism-schema/provenance
+    description: Provenance of this record (required on every curated record).
+    from_schema: https://w3id.org/davidjohngreen/albinism-schema
+    mappings:
+    - prov:wasDerivedFrom
+    slot_uri: prov:wasDerivedFrom
+    owner: CuratedRecord
+    domain_of:
+    - CuratedRecord
+    range: Provenance
+    required: true
+    inlined: true
+    inlined_as_list: true
+  source_type:
+    name: source_type
+    definition_uri: https://w3id.org/davidjohngreen/albinism-schema/source_type
+    description: Type of source document.
+    from_schema: https://w3id.org/davidjohngreen/albinism-schema
+    slot_uri: albinism_schema:source_type
+    owner: Provenance
+    domain_of:
+    - Provenance
+    range: SourceTypeEnum
+    required: true
+  source_id:
+    name: source_id
+    definition_uri: https://w3id.org/davidjohngreen/albinism-schema/source_id
+    description: Identifier of the source document, e.g. a synthetic clinic letter
+      ID.
+    from_schema: https://w3id.org/davidjohngreen/albinism-schema
+    slot_uri: albinism_schema:source_id
+    owner: Provenance
+    domain_of:
+    - Provenance
+    range: string
+    required: true
+  curator:
+    name: curator
+    definition_uri: https://w3id.org/davidjohngreen/albinism-schema/curator
+    description: Curator initials or ORCID.
+    from_schema: https://w3id.org/davidjohngreen/albinism-schema
+    mappings:
+    - prov:wasAttributedTo
+    slot_uri: prov:wasAttributedTo
+    owner: Provenance
+    domain_of:
+    - Provenance
+    range: string
+    required: true
+  curation_date:
+    name: curation_date
+    definition_uri: https://w3id.org/davidjohngreen/albinism-schema/curation_date
+    description: Date the record was curated.
+    from_schema: https://w3id.org/davidjohngreen/albinism-schema
+    mappings:
+    - prov:generatedAtTime
+    slot_uri: prov:generatedAtTime
+    owner: Provenance
+    domain_of:
+    - Provenance
+    range: date
+    required: true
+  evidence:
+    name: evidence
+    definition_uri: https://w3id.org/davidjohngreen/albinism-schema/evidence
+    description: Type of evidence supporting the assertion (ECO).
+    from_schema: https://w3id.org/davidjohngreen/albinism-schema
+    slot_uri: albinism_schema:evidence
+    owner: Provenance
+    domain_of:
+    - Provenance
+    range: EvidenceEnum
+    required: true
+  curation_notes:
+    name: curation_notes
+    definition_uri: https://w3id.org/davidjohngreen/albinism-schema/curation_notes
+    description: Free-text reasoning, e.g. why a term was chosen.
+    from_schema: https://w3id.org/davidjohngreen/albinism-schema
+    slot_uri: albinism_schema:curation_notes
+    owner: Provenance
+    domain_of:
+    - Provenance
+    range: string
   year_of_birth:
     name: year_of_birth
     definition_uri: https://w3id.org/davidjohngreen/albinism-schema/year_of_birth
+    description: Year of birth; full date of birth is not stored, to limit identifiability.
     from_schema: https://w3id.org/davidjohngreen/albinism-schema
     slot_uri: albinism_schema:year_of_birth
     owner: Participant
     domain_of:
     - Participant
     range: integer
+    required: true
+    minimum_value: 1900
+    maximum_value: 2026
   sex:
     name: sex
     definition_uri: https://w3id.org/davidjohngreen/albinism-schema/sex
+    description: Recorded sex.
     from_schema: https://w3id.org/davidjohngreen/albinism-schema
     slot_uri: albinism_schema:sex
     owner: Participant
     domain_of:
     - Participant
-    range: string
+    range: SexEnum
+    required: true
+  diagnoses:
+    name: diagnoses
+    definition_uri: https://w3id.org/davidjohngreen/albinism-schema/diagnoses
+    description: Diagnoses for the participant.
+    from_schema: https://w3id.org/davidjohngreen/albinism-schema
+    slot_uri: albinism_schema:diagnoses
+    owner: Participant
+    domain_of:
+    - Participant
+    range: Diagnosis
+    multivalued: true
+    inlined: true
+    inlined_as_list: true
+  phenotypic_features:
+    name: phenotypic_features
+    definition_uri: https://w3id.org/davidjohngreen/albinism-schema/phenotypic_features
+    description: Phenotypic features observed or excluded.
+    from_schema: https://w3id.org/davidjohngreen/albinism-schema
+    slot_uri: albinism_schema:phenotypic_features
+    owner: Participant
+    domain_of:
+    - Participant
+    range: PhenotypicFeature
+    multivalued: true
+    inlined: true
+    inlined_as_list: true
+  genotypes:
+    name: genotypes
+    definition_uri: https://w3id.org/davidjohngreen/albinism-schema/genotypes
+    description: Genotype calls for the participant.
+    from_schema: https://w3id.org/davidjohngreen/albinism-schema
+    slot_uri: albinism_schema:genotypes
+    owner: Participant
+    domain_of:
+    - Participant
+    range: Genotype
+    multivalued: true
+    inlined: true
+    inlined_as_list: true
   visits:
     name: visits
     definition_uri: https://w3id.org/davidjohngreen/albinism-schema/visits
+    description: Clinical visits.
     from_schema: https://w3id.org/davidjohngreen/albinism-schema
     slot_uri: albinism_schema:visits
     owner: Participant
@@ -343,27 +837,171 @@ slots:
     multivalued: true
     inlined: true
     inlined_as_list: true
+  disease:
+    name: disease
+    definition_uri: https://w3id.org/davidjohngreen/albinism-schema/disease
+    description: Albinism subtype (MONDO).
+    from_schema: https://w3id.org/davidjohngreen/albinism-schema
+    slot_uri: albinism_schema:disease
+    owner: Diagnosis
+    domain_of:
+    - Diagnosis
+    range: AlbinismDiseaseEnum
+    required: true
+  age_at_diagnosis:
+    name: age_at_diagnosis
+    definition_uri: https://w3id.org/davidjohngreen/albinism-schema/age_at_diagnosis
+    description: Age in years at diagnosis.
+    from_schema: https://w3id.org/davidjohngreen/albinism-schema
+    slot_uri: albinism_schema:age_at_diagnosis
+    owner: Diagnosis
+    domain_of:
+    - Diagnosis
+    range: float
+    minimum_value: 0
+    maximum_value: 120
+  phenotype:
+    name: phenotype
+    definition_uri: https://w3id.org/davidjohngreen/albinism-schema/phenotype
+    description: The phenotypic feature (HPO).
+    from_schema: https://w3id.org/davidjohngreen/albinism-schema
+    slot_uri: albinism_schema:phenotype
+    owner: PhenotypicFeature
+    domain_of:
+    - PhenotypicFeature
+    range: AlbinismPhenotypeEnum
+    required: true
+  excluded:
+    name: excluded
+    definition_uri: https://w3id.org/davidjohngreen/albinism-schema/excluded
+    description: True if the feature was looked for and is absent. Absent is different
+      from not recorded.
+    from_schema: https://w3id.org/davidjohngreen/albinism-schema
+    slot_uri: albinism_schema:excluded
+    owner: PhenotypicFeature
+    domain_of:
+    - PhenotypicFeature
+    range: boolean
+  anatomical_site:
+    name: anatomical_site
+    definition_uri: https://w3id.org/davidjohngreen/albinism-schema/anatomical_site
+    description: Anatomical site (UBERON).
+    from_schema: https://w3id.org/davidjohngreen/albinism-schema
+    slot_uri: albinism_schema:anatomical_site
+    owner: Measurement
+    domain_of:
+    - PhenotypicFeature
+    - Measurement
+    range: AnatomyEnum
+  variant:
+    name: variant
+    definition_uri: https://w3id.org/davidjohngreen/albinism-schema/variant
+    description: Reference (by ID) to a Variant in the dataset's variants list.
+    from_schema: https://w3id.org/davidjohngreen/albinism-schema
+    slot_uri: albinism_schema:variant
+    owner: Genotype
+    domain_of:
+    - Genotype
+    range: Variant
+    required: true
+    inlined: false
+  zygosity:
+    name: zygosity
+    definition_uri: https://w3id.org/davidjohngreen/albinism-schema/zygosity
+    description: Zygosity of the call (GENO).
+    from_schema: https://w3id.org/davidjohngreen/albinism-schema
+    slot_uri: albinism_schema:zygosity
+    owner: Genotype
+    domain_of:
+    - Genotype
+    range: ZygosityEnum
+    required: true
+  gene:
+    name: gene
+    definition_uri: https://w3id.org/davidjohngreen/albinism-schema/gene
+    description: Gene symbol (HGNC).
+    from_schema: https://w3id.org/davidjohngreen/albinism-schema
+    slot_uri: albinism_schema:gene
+    owner: Variant
+    domain_of:
+    - Variant
+    range: GeneEnum
+    required: true
+  transcript:
+    name: transcript
+    definition_uri: https://w3id.org/davidjohngreen/albinism-schema/transcript
+    description: RefSeq transcript, ideally MANE Select.
+    from_schema: https://w3id.org/davidjohngreen/albinism-schema
+    slot_uri: albinism_schema:transcript
+    owner: Variant
+    domain_of:
+    - Variant
+    range: string
+    required: true
+    pattern: ^NM_\d+\.\d+$
+  hgvs_c:
+    name: hgvs_c
+    definition_uri: https://w3id.org/davidjohngreen/albinism-schema/hgvs_c
+    description: Coding DNA change in HGVS notation, relative to the transcript.
+    from_schema: https://w3id.org/davidjohngreen/albinism-schema
+    slot_uri: albinism_schema:hgvs_c
+    owner: Variant
+    domain_of:
+    - Variant
+    range: string
+    required: true
+    pattern: ^c\.[0-9*_+\-]+([ACGT]>[ACGT]|del[ACGT]*|dup[ACGT]*|ins[ACGT]+|delins[ACGT]+)$
+  hgvs_p:
+    name: hgvs_p
+    definition_uri: https://w3id.org/davidjohngreen/albinism-schema/hgvs_p
+    description: Predicted protein change in HGVS notation.
+    from_schema: https://w3id.org/davidjohngreen/albinism-schema
+    slot_uri: albinism_schema:hgvs_p
+    owner: Variant
+    domain_of:
+    - Variant
+    range: string
+    pattern: ^p\.(\(.*\)|[A-Z][a-z]{2}\d+([A-Z][a-z]{2}|Ter|fs.*|\*|=))$
+  acmg_classification:
+    name: acmg_classification
+    definition_uri: https://w3id.org/davidjohngreen/albinism-schema/acmg_classification
+    description: ACMG/AMP classification of the variant. Illustrative only in this
+      synthetic dataset.
+    from_schema: https://w3id.org/davidjohngreen/albinism-schema
+    slot_uri: albinism_schema:acmg_classification
+    owner: Variant
+    domain_of:
+    - Variant
+    range: AcmgClassificationEnum
+    required: true
   visit_date:
     name: visit_date
     definition_uri: https://w3id.org/davidjohngreen/albinism-schema/visit_date
+    description: Date of the visit.
     from_schema: https://w3id.org/davidjohngreen/albinism-schema
     slot_uri: albinism_schema:visit_date
     owner: Visit
     domain_of:
     - Visit
     range: date
+    required: true
   age_at_visit:
     name: age_at_visit
     definition_uri: https://w3id.org/davidjohngreen/albinism-schema/age_at_visit
+    description: Age in years at the visit.
     from_schema: https://w3id.org/davidjohngreen/albinism-schema
     slot_uri: albinism_schema:age_at_visit
     owner: Visit
     domain_of:
     - Visit
     range: float
+    required: true
+    minimum_value: 0
+    maximum_value: 120
   measurements:
     name: measurements
     definition_uri: https://w3id.org/davidjohngreen/albinism-schema/measurements
+    description: Measurements taken at the visit (at least one).
     from_schema: https://w3id.org/davidjohngreen/albinism-schema
     slot_uri: albinism_schema:measurements
     owner: Visit
@@ -373,83 +1011,316 @@ slots:
     multivalued: true
     inlined: true
     inlined_as_list: true
+    minimum_cardinality: 1
+  assay:
+    name: assay
+    definition_uri: https://w3id.org/davidjohngreen/albinism-schema/assay
+    description: What was measured.
+    from_schema: https://w3id.org/davidjohngreen/albinism-schema
+    slot_uri: albinism_schema:assay
+    owner: Measurement
+    domain_of:
+    - Measurement
+    range: AssayEnum
+    required: true
   value:
     name: value
     definition_uri: https://w3id.org/davidjohngreen/albinism-schema/value
+    description: Numeric result.
     from_schema: https://w3id.org/davidjohngreen/albinism-schema
     slot_uri: albinism_schema:value
     owner: Measurement
     domain_of:
     - Measurement
     range: float
-  assay:
-    name: assay
-    definition_uri: https://w3id.org/davidjohngreen/albinism-schema/assay
-    from_schema: https://w3id.org/davidjohngreen/albinism-schema
-    slot_uri: albinism_schema:assay
-    owner: Measurement
-    domain_of:
-    - Measurement
-    range: string
+    required: true
   unit:
     name: unit
     definition_uri: https://w3id.org/davidjohngreen/albinism-schema/unit
+    description: Unit of the value.
     from_schema: https://w3id.org/davidjohngreen/albinism-schema
     slot_uri: albinism_schema:unit
     owner: Measurement
     domain_of:
     - Measurement
-    range: string
+    range: UnitEnum
+    required: true
+  laterality:
+    name: laterality
+    definition_uri: https://w3id.org/davidjohngreen/albinism-schema/laterality
+    description: Eye the measurement refers to.
+    from_schema: https://w3id.org/davidjohngreen/albinism-schema
+    slot_uri: albinism_schema:laterality
+    owner: Measurement
+    domain_of:
+    - Measurement
+    range: LateralityEnum
+    required: true
   method:
     name: method
     definition_uri: https://w3id.org/davidjohngreen/albinism-schema/method
+    description: Instrument or test used, e.g. ETDRS chart, OCT.
     from_schema: https://w3id.org/davidjohngreen/albinism-schema
     slot_uri: albinism_schema:method
     owner: Measurement
     domain_of:
     - Measurement
     range: string
+  Participant_id:
+    name: Participant_id
+    definition_uri: https://w3id.org/davidjohngreen/albinism-schema/id
+    description: Unique identifier (a CURIE) for the record.
+    from_schema: https://w3id.org/davidjohngreen/albinism-schema
+    mappings:
+    - schema:identifier
+    is_a: id
+    domain: Participant
+    slot_uri: schema:identifier
+    identifier: true
+    alias: id
+    owner: Participant
+    domain_of:
+    - Participant
+    is_usage_slot: true
+    usage_slot_name: id
+    range: uriorcurie
+    required: true
+    pattern: ^albinism_schema:P\d{3}$
+  Variant_id:
+    name: Variant_id
+    definition_uri: https://w3id.org/davidjohngreen/albinism-schema/id
+    description: Unique identifier (a CURIE) for the record.
+    from_schema: https://w3id.org/davidjohngreen/albinism-schema
+    mappings:
+    - schema:identifier
+    is_a: id
+    domain: Variant
+    slot_uri: schema:identifier
+    identifier: true
+    alias: id
+    owner: Variant
+    domain_of:
+    - Variant
+    is_usage_slot: true
+    usage_slot_name: id
+    range: uriorcurie
+    required: true
+    pattern: ^albinism_schema:VAR\d{3}$
+  Visit_id:
+    name: Visit_id
+    definition_uri: https://w3id.org/davidjohngreen/albinism-schema/id
+    description: Unique identifier (a CURIE) for the record.
+    from_schema: https://w3id.org/davidjohngreen/albinism-schema
+    mappings:
+    - schema:identifier
+    is_a: id
+    domain: Visit
+    slot_uri: schema:identifier
+    identifier: true
+    alias: id
+    owner: Visit
+    domain_of:
+    - Visit
+    is_usage_slot: true
+    usage_slot_name: id
+    range: uriorcurie
+    required: true
+    pattern: ^albinism_schema:V\d{3}$
 classes:
   Dataset:
     name: Dataset
     definition_uri: https://w3id.org/davidjohngreen/albinism-schema/Dataset
+    description: Top-level container. Holds participants and the shared list of variants
+      that genotype records point to.
     from_schema: https://w3id.org/davidjohngreen/albinism-schema
     slots:
+    - id
+    - title
+    - schema_version
     - participants
+    - variants
     class_uri: albinism_schema:Dataset
     tree_root: true
+  CuratedRecord:
+    name: CuratedRecord
+    definition_uri: https://w3id.org/davidjohngreen/albinism-schema/CuratedRecord
+    description: Abstract parent for every record that a curator asserts. Children
+      inherit the required provenance slot, so provenance is defined once.
+    from_schema: https://w3id.org/davidjohngreen/albinism-schema
+    abstract: true
+    slots:
+    - provenance
+    class_uri: albinism_schema:CuratedRecord
+  Provenance:
+    name: Provenance
+    definition_uri: https://w3id.org/davidjohngreen/albinism-schema/Provenance
+    description: Who recorded a fact, when, from what source, and on what evidence.
+    from_schema: https://w3id.org/davidjohngreen/albinism-schema
+    exact_mappings:
+    - prov:Entity
+    slots:
+    - source_type
+    - source_id
+    - curator
+    - curation_date
+    - evidence
+    - curation_notes
+    class_uri: prov:Entity
   Participant:
     name: Participant
     definition_uri: https://w3id.org/davidjohngreen/albinism-schema/Participant
+    description: A synthetic study participant.
     from_schema: https://w3id.org/davidjohngreen/albinism-schema
+    exact_mappings:
+    - schema:Patient
+    is_a: CuratedRecord
     slots:
-    - id
+    - provenance
+    - Participant_id
     - year_of_birth
     - sex
+    - diagnoses
+    - phenotypic_features
+    - genotypes
     - visits
-    class_uri: albinism_schema:Participant
+    slot_usage:
+      id:
+        name: id
+        pattern: ^albinism_schema:P\d{3}$
+    class_uri: schema:Patient
+  Diagnosis:
+    name: Diagnosis
+    definition_uri: https://w3id.org/davidjohngreen/albinism-schema/Diagnosis
+    description: A clinical or molecular diagnosis of an albinism subtype.
+    from_schema: https://w3id.org/davidjohngreen/albinism-schema
+    is_a: CuratedRecord
+    slots:
+    - provenance
+    - disease
+    - age_at_diagnosis
+    class_uri: albinism_schema:Diagnosis
+  PhenotypicFeature:
+    name: PhenotypicFeature
+    definition_uri: https://w3id.org/davidjohngreen/albinism-schema/PhenotypicFeature
+    description: An HPO-coded feature observed in, or explicitly excluded from, a
+      participant.
+    from_schema: https://w3id.org/davidjohngreen/albinism-schema
+    is_a: CuratedRecord
+    slots:
+    - provenance
+    - phenotype
+    - excluded
+    - anatomical_site
+    class_uri: albinism_schema:PhenotypicFeature
+  Genotype:
+    name: Genotype
+    definition_uri: https://w3id.org/davidjohngreen/albinism-schema/Genotype
+    description: One participant's call at one variant.
+    from_schema: https://w3id.org/davidjohngreen/albinism-schema
+    is_a: CuratedRecord
+    slots:
+    - provenance
+    - variant
+    - zygosity
+    class_uri: albinism_schema:Genotype
+  Variant:
+    name: Variant
+    definition_uri: https://w3id.org/davidjohngreen/albinism-schema/Variant
+    description: A sequence variant, defined once and referenced by genotype records.
+    from_schema: https://w3id.org/davidjohngreen/albinism-schema
+    is_a: CuratedRecord
+    slots:
+    - provenance
+    - Variant_id
+    - gene
+    - transcript
+    - hgvs_c
+    - hgvs_p
+    - acmg_classification
+    slot_usage:
+      id:
+        name: id
+        pattern: ^albinism_schema:VAR\d{3}$
+    class_uri: albinism_schema:Variant
   Visit:
     name: Visit
     definition_uri: https://w3id.org/davidjohngreen/albinism-schema/Visit
+    description: One clinical encounter. Measurements taken at the visit are grouped
+      under it and share its provenance.
     from_schema: https://w3id.org/davidjohngreen/albinism-schema
+    is_a: CuratedRecord
     slots:
-    - id
+    - provenance
+    - Visit_id
     - visit_date
     - age_at_visit
     - measurements
+    slot_usage:
+      id:
+        name: id
+        pattern: ^albinism_schema:V\d{3}$
     class_uri: albinism_schema:Visit
   Measurement:
     name: Measurement
     definition_uri: https://w3id.org/davidjohngreen/albinism-schema/Measurement
+    description: A single quantitative or graded result from a visit.
     from_schema: https://w3id.org/davidjohngreen/albinism-schema
     slots:
     - assay
     - value
     - unit
+    - laterality
+    - anatomical_site
     - method
     class_uri: albinism_schema:Measurement
+    rules:
+    - preconditions:
+        slot_conditions:
+          assay:
+            name: assay
+            equals_string: visual_acuity
+      postconditions:
+        slot_conditions:
+          unit:
+            name: unit
+            equals_string: logMAR
+          value:
+            name: value
+            minimum_value: -0.3
+            maximum_value: 3.0
+      description: Visual acuity must be in logMAR, between -0.3 and 3.0.
+    - preconditions:
+        slot_conditions:
+          assay:
+            name: assay
+            equals_string: foveal_pit_depth
+      postconditions:
+        slot_conditions:
+          unit:
+            name: unit
+            equals_string: micrometre
+          value:
+            name: value
+            minimum_value: 0
+            maximum_value: 250
+      description: Foveal pit depth must be in micrometres, between 0 and 250.
+    - preconditions:
+        slot_conditions:
+          assay:
+            name: assay
+            equals_string: foveal_hypoplasia_grade
+      postconditions:
+        slot_conditions:
+          unit:
+            name: unit
+            equals_string: grade
+          value:
+            name: value
+            minimum_value: 0
+            maximum_value: 4
+      description: Foveal hypoplasia grade must be a grade from 0 to 4.
 metamodel_version: 1.12.0
 source_file: albinism_schema.yaml
-source_file_date: '2026-12-03T17:27:13'
-source_file_size: 1306
+source_file_date: '2026-12-03T17:59:46'
+source_file_size: 16109
 

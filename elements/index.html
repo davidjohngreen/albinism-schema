@@ -14,7 +14,7 @@
         <link rel="prev" href="..">
       
       
-        <link rel="next" href="../about/">
+        <link rel="next" href="../er-diagram/">
       
       
         
@@ -78,7 +78,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#albinism-schema" class="md-skip">
+        <a href="#albinism-phenotype-and-biomarker-schema" class="md-skip">
           Skip to content
         </a>
       
@@ -424,6 +424,200 @@
   
   
     <li class="md-nav__item">
+      <a href="../er-diagram/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ER diagram
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../curation_guideline/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Curation guideline
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Decisions
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Decisions
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../decisions/0001-logmar-unit/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    logMAR unit
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../decisions/0002-assay-terms/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Assay terms
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../decisions/0003-unspecified-subtype/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Unspecified subtype
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../about/" class="md-nav__link">
         
   
@@ -546,8 +740,10 @@
   
 
 
-<h1 id="albinism-schema">albinism-schema</h1>
-<p>Albinism phenotype and biomarker model (synthetic data only).</p>
+<h1 id="albinism-phenotype-and-biomarker-schema">Albinism phenotype and biomarker schema</h1>
+<p>A LinkML schema for harmonised albinism phenotype, biomarker and genotype data.
+Diseases are bound to MONDO, phenotypes to HPO, anatomy to UBERON, units to UO,
+zygosity to GENO, evidence to ECO and genes to HGNC. All example data are synthetic.</p>
 <p>URI: <a href="https://w3id.org/davidjohngreen/albinism-schema">https://w3id.org/davidjohngreen/albinism-schema</a></p>
 <p>Name: albinism-schema</p>
 <h2 id="classes">Classes</h2>
@@ -560,20 +756,44 @@
 </thead>
 <tbody>
 <tr>
+<td><a href="CuratedRecord/">CuratedRecord</a></td>
+<td>Abstract parent for every record that a curator asserts</td>
+</tr>
+<tr>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="Diagnosis/">Diagnosis</a></td>
+<td>A clinical or molecular diagnosis of an albinism subtype</td>
+</tr>
+<tr>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="Genotype/">Genotype</a></td>
+<td>One participant's call at one variant</td>
+</tr>
+<tr>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="Participant/">Participant</a></td>
+<td>A synthetic study participant</td>
+</tr>
+<tr>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="PhenotypicFeature/">PhenotypicFeature</a></td>
+<td>An HPO-coded feature observed in, or explicitly excluded from, a participant</td>
+</tr>
+<tr>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="Variant/">Variant</a></td>
+<td>A sequence variant, defined once and referenced by genotype records</td>
+</tr>
+<tr>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="Visit/">Visit</a></td>
+<td>One clinical encounter</td>
+</tr>
+<tr>
 <td><a href="Dataset/">Dataset</a></td>
-<td></td>
+<td>Top-level container</td>
 </tr>
 <tr>
 <td><a href="Measurement/">Measurement</a></td>
-<td></td>
+<td>A single quantitative or graded result from a visit</td>
 </tr>
 <tr>
-<td><a href="Participant/">Participant</a></td>
-<td></td>
-</tr>
-<tr>
-<td><a href="Visit/">Visit</a></td>
-<td></td>
+<td><a href="Provenance/">Provenance</a></td>
+<td>Who recorded a fact, when, from what source, and on what evidence</td>
 </tr>
 </tbody>
 </table>
@@ -587,52 +807,156 @@
 </thead>
 <tbody>
 <tr>
+<td><a href="acmg_classification/">acmg_classification</a></td>
+<td>ACMG/AMP classification of the variant</td>
+</tr>
+<tr>
+<td><a href="age_at_diagnosis/">age_at_diagnosis</a></td>
+<td>Age in years at diagnosis</td>
+</tr>
+<tr>
 <td><a href="age_at_visit/">age_at_visit</a></td>
-<td></td>
+<td>Age in years at the visit</td>
+</tr>
+<tr>
+<td><a href="anatomical_site/">anatomical_site</a></td>
+<td>Anatomical site (UBERON)</td>
 </tr>
 <tr>
 <td><a href="assay/">assay</a></td>
-<td></td>
+<td>What was measured</td>
+</tr>
+<tr>
+<td><a href="curation_date/">curation_date</a></td>
+<td>Date the record was curated</td>
+</tr>
+<tr>
+<td><a href="curation_notes/">curation_notes</a></td>
+<td>Free-text reasoning, e</td>
+</tr>
+<tr>
+<td><a href="curator/">curator</a></td>
+<td>Curator initials or ORCID</td>
+</tr>
+<tr>
+<td><a href="diagnoses/">diagnoses</a></td>
+<td>Diagnoses for the participant</td>
+</tr>
+<tr>
+<td><a href="disease/">disease</a></td>
+<td>Albinism subtype (MONDO)</td>
+</tr>
+<tr>
+<td><a href="evidence/">evidence</a></td>
+<td>Type of evidence supporting the assertion (ECO)</td>
+</tr>
+<tr>
+<td><a href="excluded/">excluded</a></td>
+<td>True if the feature was looked for and is absent</td>
+</tr>
+<tr>
+<td><a href="gene/">gene</a></td>
+<td>Gene symbol (HGNC)</td>
+</tr>
+<tr>
+<td><a href="genotypes/">genotypes</a></td>
+<td>Genotype calls for the participant</td>
+</tr>
+<tr>
+<td><a href="hgvs_c/">hgvs_c</a></td>
+<td>Coding DNA change in HGVS notation, relative to the transcript</td>
+</tr>
+<tr>
+<td><a href="hgvs_p/">hgvs_p</a></td>
+<td>Predicted protein change in HGVS notation</td>
 </tr>
 <tr>
 <td><a href="id/">id</a></td>
-<td></td>
+<td>Unique identifier (a CURIE) for the record</td>
+</tr>
+<tr>
+<td><a href="laterality/">laterality</a></td>
+<td>Eye the measurement refers to</td>
 </tr>
 <tr>
 <td><a href="measurements/">measurements</a></td>
-<td></td>
+<td>Measurements taken at the visit (at least one)</td>
 </tr>
 <tr>
 <td><a href="method/">method</a></td>
-<td></td>
+<td>Instrument or test used, e</td>
 </tr>
 <tr>
 <td><a href="participants/">participants</a></td>
-<td></td>
+<td>Participants in the dataset</td>
+</tr>
+<tr>
+<td><a href="phenotype/">phenotype</a></td>
+<td>The phenotypic feature (HPO)</td>
+</tr>
+<tr>
+<td><a href="phenotypic_features/">phenotypic_features</a></td>
+<td>Phenotypic features observed or excluded</td>
+</tr>
+<tr>
+<td><a href="provenance/">provenance</a></td>
+<td>Provenance of this record (required on every curated record)</td>
+</tr>
+<tr>
+<td><a href="schema_version/">schema_version</a></td>
+<td>Version of this schema that the data were curated against</td>
 </tr>
 <tr>
 <td><a href="sex/">sex</a></td>
-<td></td>
+<td>Recorded sex</td>
+</tr>
+<tr>
+<td><a href="source_id/">source_id</a></td>
+<td>Identifier of the source document, e</td>
+</tr>
+<tr>
+<td><a href="source_type/">source_type</a></td>
+<td>Type of source document</td>
+</tr>
+<tr>
+<td><a href="title/">title</a></td>
+<td>Human-readable title of the dataset</td>
+</tr>
+<tr>
+<td><a href="transcript/">transcript</a></td>
+<td>RefSeq transcript, ideally MANE Select</td>
 </tr>
 <tr>
 <td><a href="unit/">unit</a></td>
-<td></td>
+<td>Unit of the value</td>
 </tr>
 <tr>
 <td><a href="value/">value</a></td>
-<td></td>
+<td>Numeric result</td>
+</tr>
+<tr>
+<td><a href="variant/">variant</a></td>
+<td>Reference (by ID) to a Variant in the dataset's variants list</td>
+</tr>
+<tr>
+<td><a href="variants/">variants</a></td>
+<td>Shared list of variants; genotypes refer to these by ID</td>
 </tr>
 <tr>
 <td><a href="visit_date/">visit_date</a></td>
-<td></td>
+<td>Date of the visit</td>
 </tr>
 <tr>
 <td><a href="visits/">visits</a></td>
-<td></td>
+<td>Clinical visits</td>
 </tr>
 <tr>
 <td><a href="year_of_birth/">year_of_birth</a></td>
-<td></td>
+<td>Year of birth; full date of birth is not stored, to limit identifiability</td>
+</tr>
+<tr>
+<td><a href="zygosity/">zygosity</a></td>
+<td>Zygosity of the call (GENO)</td>
 </tr>
 </tbody>
 </table>
@@ -646,8 +970,56 @@
 </thead>
 <tbody>
 <tr>
-<td></td>
-<td></td>
+<td><a href="AcmgClassificationEnum/">AcmgClassificationEnum</a></td>
+<td>ACMG/AMP 2015 five-tier variant classification</td>
+</tr>
+<tr>
+<td><a href="AlbinismDiseaseEnum/">AlbinismDiseaseEnum</a></td>
+<td>Albinism subtypes, bound to MONDO</td>
+</tr>
+<tr>
+<td><a href="AlbinismPhenotypeEnum/">AlbinismPhenotypeEnum</a></td>
+<td>Curated subset of HPO terms used in albinism</td>
+</tr>
+<tr>
+<td><a href="AnatomyEnum/">AnatomyEnum</a></td>
+<td>Anatomical sites, bound to UBERON</td>
+</tr>
+<tr>
+<td><a href="AssayEnum/">AssayEnum</a></td>
+<td>Assays measured</td>
+</tr>
+<tr>
+<td><a href="EvidenceEnum/">EvidenceEnum</a></td>
+<td>Evidence type, bound to ECO</td>
+</tr>
+<tr>
+<td><a href="EyePhenotypeDynamicEnum/">EyePhenotypeDynamicEnum</a></td>
+<td>Dynamic enum: any descendant of Abnormality of the eye</td>
+</tr>
+<tr>
+<td><a href="GeneEnum/">GeneEnum</a></td>
+<td>Albinism genes, bound to HGNC</td>
+</tr>
+<tr>
+<td><a href="LateralityEnum/">LateralityEnum</a></td>
+<td>Which eye a measurement refers to</td>
+</tr>
+<tr>
+<td><a href="SexEnum/">SexEnum</a></td>
+<td>Sex recorded for the participant, bound to PATO</td>
+</tr>
+<tr>
+<td><a href="SourceTypeEnum/">SourceTypeEnum</a></td>
+<td>Kind of source document a record was curated from</td>
+</tr>
+<tr>
+<td><a href="UnitEnum/">UnitEnum</a></td>
+<td>Units of measurement, bound to UO where a term exists</td>
+</tr>
+<tr>
+<td><a href="ZygosityEnum/">ZygosityEnum</a></td>
+<td>Zygosity of a genotype call, bound to GENO</td>
 </tr>
 </tbody>
 </table>
@@ -808,7 +1180,7 @@
       
       
         <a
-          href="../about/"
+          href="../er-diagram/"
           class="md-footer__link md-footer__link--next"
           rel="next"
         >
@@ -817,7 +1189,7 @@
               <span class="md-footer__direction">
                 Next
               </span>
-              About
+              ER diagram
             </div>
           </div>
           <div class="md-footer__button md-icon">
