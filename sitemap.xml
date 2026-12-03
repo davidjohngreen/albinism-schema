@@ -21,6 +21,10 @@
          <lastmod>2026-12-03</lastmod>
     </url>
     <url>
+         <loc>https://davidjohngreen.github.io/albinism-schema/elements/Dataset/</loc>
+         <lastmod>2026-12-03</lastmod>
+    </url>
+    <url>
          <loc>https://davidjohngreen.github.io/albinism-schema/elements/Date/</loc>
          <lastmod>2026-12-03</lastmod>
     </url>
@@ -57,7 +61,7 @@
          <lastmod>2026-12-03</lastmod>
     </url>
     <url>
-         <loc>https://davidjohngreen.github.io/albinism-schema/elements/NamedThing/</loc>
+         <loc>https://davidjohngreen.github.io/albinism-schema/elements/Measurement/</loc>
          <lastmod>2026-12-03</lastmod>
     </url>
     <url>
@@ -73,15 +77,7 @@
          <lastmod>2026-12-03</lastmod>
     </url>
     <url>
-         <loc>https://davidjohngreen.github.io/albinism-schema/elements/Person/</loc>
-         <lastmod>2026-12-03</lastmod>
-    </url>
-    <url>
-         <loc>https://davidjohngreen.github.io/albinism-schema/elements/PersonCollection/</loc>
-         <lastmod>2026-12-03</lastmod>
-    </url>
-    <url>
-         <loc>https://davidjohngreen.github.io/albinism-schema/elements/PersonStatus/</loc>
+         <loc>https://davidjohngreen.github.io/albinism-schema/elements/Participant/</loc>
          <lastmod>2026-12-03</lastmod>
     </url>
     <url>
@@ -105,7 +101,11 @@
          <lastmod>2026-12-03</lastmod>
     </url>
     <url>
-         <loc>https://davidjohngreen.github.io/albinism-schema/elements/age_in_years/</loc>
+         <loc>https://davidjohngreen.github.io/albinism-schema/elements/Visit/</loc>
+         <lastmod>2026-12-03</lastmod>
+    </url>
+    <url>
+         <loc>https://davidjohngreen.github.io/albinism-schema/elements/age_at_visit/</loc>
          <lastmod>2026-12-03</lastmod>
     </url>
     <url>
@@ -113,11 +113,7 @@
          <lastmod>2026-12-03</lastmod>
     </url>
     <url>
-         <loc>https://davidjohngreen.github.io/albinism-schema/elements/birth_date/</loc>
-         <lastmod>2026-12-03</lastmod>
-    </url>
-    <url>
-         <loc>https://davidjohngreen.github.io/albinism-schema/elements/description/</loc>
+         <loc>https://davidjohngreen.github.io/albinism-schema/elements/assay/</loc>
          <lastmod>2026-12-03</lastmod>
     </url>
     <url>
@@ -125,19 +121,39 @@
          <lastmod>2026-12-03</lastmod>
     </url>
     <url>
-         <loc>https://davidjohngreen.github.io/albinism-schema/elements/name/</loc>
+         <loc>https://davidjohngreen.github.io/albinism-schema/elements/measurements/</loc>
          <lastmod>2026-12-03</lastmod>
     </url>
     <url>
-         <loc>https://davidjohngreen.github.io/albinism-schema/elements/people/</loc>
+         <loc>https://davidjohngreen.github.io/albinism-schema/elements/method/</loc>
          <lastmod>2026-12-03</lastmod>
     </url>
     <url>
-         <loc>https://davidjohngreen.github.io/albinism-schema/elements/primary_email/</loc>
+         <loc>https://davidjohngreen.github.io/albinism-schema/elements/participants/</loc>
          <lastmod>2026-12-03</lastmod>
     </url>
     <url>
-         <loc>https://davidjohngreen.github.io/albinism-schema/elements/vital_status/</loc>
+         <loc>https://davidjohngreen.github.io/albinism-schema/elements/sex/</loc>
+         <lastmod>2026-12-03</lastmod>
+    </url>
+    <url>
+         <loc>https://davidjohngreen.github.io/albinism-schema/elements/unit/</loc>
+         <lastmod>2026-12-03</lastmod>
+    </url>
+    <url>
+         <loc>https://davidjohngreen.github.io/albinism-schema/elements/value/</loc>
+         <lastmod>2026-12-03</lastmod>
+    </url>
+    <url>
+         <loc>https://davidjohngreen.github.io/albinism-schema/elements/visit_date/</loc>
+         <lastmod>2026-12-03</lastmod>
+    </url>
+    <url>
+         <loc>https://davidjohngreen.github.io/albinism-schema/elements/visits/</loc>
+         <lastmod>2026-12-03</lastmod>
+    </url>
+    <url>
+         <loc>https://davidjohngreen.github.io/albinism-schema/elements/year_of_birth/</loc>
          <lastmod>2026-12-03</lastmod>
     </url>
 </urlset>

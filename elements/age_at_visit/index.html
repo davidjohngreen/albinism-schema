@@ -8,7 +8,7 @@
       
       
       
-        <link rel="canonical" href="https://davidjohngreen.github.io/albinism-schema/elements/primary_email/">
+        <link rel="canonical" href="https://davidjohngreen.github.io/albinism-schema/elements/age_at_visit/">
       
       
       
@@ -21,7 +21,7 @@
     
     
       
-        <title>Slot: primary_email - albinism-schema</title>
+        <title>Slot: age_at_visit - albinism-schema</title>
       
     
     
@@ -74,7 +74,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#slot-primary_email" class="md-skip">
+        <a href="#slot-age_at_visit" class="md-skip">
           Skip to content
         </a>
       
@@ -116,7 +116,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Slot: primary_email
+              Slot: age_at_visit
             
           </span>
         </div>
@@ -474,10 +474,9 @@
   
 
 
-<h1 id="slot-primary_email">Slot: primary_email</h1>
-<p><em>The main email address of a person</em></p>
+<h1 id="slot-age_at_visit">Slot: age_at_visit</h1>
 <div>
-<p>URI: <a href="http://schema.org/email">schema:email</a></p>
+<p>URI: <a href="https://w3id.org/davidjohngreen/albinism-schema/age_at_visit">albinism_schema:age_at_visit</a></p>
 <!-- no inheritance hierarchy -->
 <h2 id="applicable-classes">Applicable Classes</h2>
 <table>
@@ -490,9 +489,9 @@
 </thead>
 <tbody>
 <tr>
-<td><a href="../Person/">Person</a></td>
-<td>Represents a Person</td>
-<td>yes</td>
+<td><a href="../Visit/">Visit</a></td>
+<td></td>
+<td>no</td>
 </tr>
 </tbody>
 </table>
@@ -508,15 +507,11 @@
 <tbody>
 <tr>
 <td>Range</td>
-<td><a href="../String/">String</a></td>
+<td><a href="../Float/">Float</a></td>
 </tr>
 <tr>
 <td>Domain Of</td>
-<td><a href="../Person/">Person</a></td>
-</tr>
-<tr>
-<td>Slot URI</td>
-<td><a href="http://schema.org/email">schema:email</a></td>
+<td><a href="../Visit/">Visit</a></td>
 </tr>
 </tbody>
 </table>
@@ -536,24 +531,22 @@
 <tbody>
 <tr>
 <td>self</td>
-<td>schema:email</td>
+<td>albinism_schema:age_at_visit</td>
 </tr>
 <tr>
 <td>native</td>
-<td>albinism_schema:primary_email</td>
+<td>albinism_schema:age_at_visit</td>
 </tr>
 </tbody>
 </table>
 <h2 id="linkml-source">LinkML Source</h2>
 <details>
-<div class="highlight"><pre><span></span><code><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">primary_email</span>
-<span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">The main email address of a person</span>
+<div class="highlight"><pre><span></span><code><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">age_at_visit</span>
 <span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/davidjohngreen/albinism-schema</span>
 <span class="nt">rank</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1000</span>
-<span class="nt">slot_uri</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">schema:email</span>
 <span class="nt">domain_of</span><span class="p">:</span>
-<span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Person</span>
-<span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">string</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Visit</span>
+<span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">float</span>
 </code></pre></div>
 </details>
 </div>

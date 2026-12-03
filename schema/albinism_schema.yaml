@@ -1,5 +1,5 @@
 name: albinism-schema
-description: Albinism diagnostic model.
+description: Albinism phenotype and biomarker model (synthetic data only).
 title: albinism-schema
 see_also:
 - https://davidjohngreen.github.io/albinism-schema
@@ -14,18 +14,9 @@ prefixes:
   linkml:
     prefix_prefix: linkml
     prefix_reference: https://w3id.org/linkml/
-  biolink:
-    prefix_prefix: biolink
-    prefix_reference: https://w3id.org/biolink/vocab/
   schema:
     prefix_prefix: schema
     prefix_reference: http://schema.org/
-  PATO:
-    prefix_prefix: PATO
-    prefix_reference: http://purl.obolibrary.org/obo/PATO_
-  example:
-    prefix_prefix: example
-    prefix_reference: http://www.example.org/rdf#
 default_prefix: albinism_schema
 default_range: string
 types:
@@ -297,188 +288,168 @@ types:
     base: str
     uri: xsd:string
     repr: str
-enums:
-  PersonStatus:
-    name: PersonStatus
-    definition_uri: https://w3id.org/davidjohngreen/albinism-schema/PersonStatus
-    description: The vital status of a person
-    from_schema: https://w3id.org/davidjohngreen/albinism-schema
-    permissible_values:
-      ALIVE:
-        text: ALIVE
-        description: the person is living
-        meaning: PATO:0001421
-      DEAD:
-        text: DEAD
-        description: the person is deceased
-        meaning: PATO:0001422
-      UNKNOWN:
-        text: UNKNOWN
-        description: the vital status is not known
-        todos:
-        - map this to an ontology
 slots:
   id:
     name: id
     definition_uri: https://w3id.org/davidjohngreen/albinism-schema/id
-    description: A unique identifier for a thing
     from_schema: https://w3id.org/davidjohngreen/albinism-schema
-    mappings:
-    - schema:identifier
-    slot_uri: schema:identifier
+    slot_uri: albinism_schema:id
     identifier: true
-    owner: NamedThing
+    owner: Visit
     domain_of:
-    - NamedThing
+    - Participant
+    - Visit
     range: uriorcurie
     required: true
-  name:
-    name: name
-    definition_uri: https://w3id.org/davidjohngreen/albinism-schema/name
-    description: A human-readable name for a thing
+  participants:
+    name: participants
+    definition_uri: https://w3id.org/davidjohngreen/albinism-schema/participants
     from_schema: https://w3id.org/davidjohngreen/albinism-schema
-    mappings:
-    - schema:name
-    slot_uri: schema:name
-    owner: NamedThing
+    slot_uri: albinism_schema:participants
+    owner: Dataset
     domain_of:
-    - NamedThing
-    range: string
-  description:
-    name: description
-    definition_uri: https://w3id.org/davidjohngreen/albinism-schema/description
-    description: A human-readable description for a thing
-    from_schema: https://w3id.org/davidjohngreen/albinism-schema
-    mappings:
-    - schema:description
-    slot_uri: schema:description
-    owner: NamedThing
-    domain_of:
-    - NamedThing
-    range: string
-  primary_email:
-    name: primary_email
-    definition_uri: https://w3id.org/davidjohngreen/albinism-schema/primary_email
-    description: The main email address of a person
-    from_schema: https://w3id.org/davidjohngreen/albinism-schema
-    mappings:
-    - schema:email
-    slot_uri: schema:email
-    owner: Person
-    domain_of:
-    - Person
-    range: string
-  birth_date:
-    name: birth_date
-    definition_uri: https://w3id.org/davidjohngreen/albinism-schema/birth_date
-    description: Date on which a person is born
-    from_schema: https://w3id.org/davidjohngreen/albinism-schema
-    mappings:
-    - schema:birthDate
-    slot_uri: schema:birthDate
-    owner: Person
-    domain_of:
-    - Person
-    range: date
-  age_in_years:
-    name: age_in_years
-    definition_uri: https://w3id.org/davidjohngreen/albinism-schema/age_in_years
-    description: Number of years since birth
-    from_schema: https://w3id.org/davidjohngreen/albinism-schema
-    slot_uri: albinism_schema:age_in_years
-    owner: Person
-    domain_of:
-    - Person
-    range: integer
-  vital_status:
-    name: vital_status
-    definition_uri: https://w3id.org/davidjohngreen/albinism-schema/vital_status
-    description: living or dead status
-    from_schema: https://w3id.org/davidjohngreen/albinism-schema
-    slot_uri: albinism_schema:vital_status
-    owner: Person
-    domain_of:
-    - Person
-    range: PersonStatus
-  personCollection__people:
-    name: personCollection__people
-    from_schema: https://w3id.org/davidjohngreen/albinism-schema
-    slot_uri: albinism_schema:people
-    alias: people
-    owner: PersonCollection
-    domain_of:
-    - PersonCollection
-    range: Person
+    - Dataset
+    range: Participant
     multivalued: true
     inlined: true
     inlined_as_list: true
-  Person_primary_email:
-    name: Person_primary_email
-    definition_uri: https://w3id.org/davidjohngreen/albinism-schema/primary_email
-    description: The main email address of a person
+  year_of_birth:
+    name: year_of_birth
+    definition_uri: https://w3id.org/davidjohngreen/albinism-schema/year_of_birth
     from_schema: https://w3id.org/davidjohngreen/albinism-schema
-    mappings:
-    - schema:email
-    is_a: primary_email
-    domain: Person
-    slot_uri: schema:email
-    alias: primary_email
-    owner: Person
+    slot_uri: albinism_schema:year_of_birth
+    owner: Participant
     domain_of:
-    - Person
-    is_usage_slot: true
-    usage_slot_name: primary_email
+    - Participant
+    range: integer
+  sex:
+    name: sex
+    definition_uri: https://w3id.org/davidjohngreen/albinism-schema/sex
+    from_schema: https://w3id.org/davidjohngreen/albinism-schema
+    slot_uri: albinism_schema:sex
+    owner: Participant
+    domain_of:
+    - Participant
     range: string
-    pattern: ^\S+@[\S+\.]+\S+
+  visits:
+    name: visits
+    definition_uri: https://w3id.org/davidjohngreen/albinism-schema/visits
+    from_schema: https://w3id.org/davidjohngreen/albinism-schema
+    slot_uri: albinism_schema:visits
+    owner: Participant
+    domain_of:
+    - Participant
+    range: Visit
+    multivalued: true
+    inlined: true
+    inlined_as_list: true
+  visit_date:
+    name: visit_date
+    definition_uri: https://w3id.org/davidjohngreen/albinism-schema/visit_date
+    from_schema: https://w3id.org/davidjohngreen/albinism-schema
+    slot_uri: albinism_schema:visit_date
+    owner: Visit
+    domain_of:
+    - Visit
+    range: date
+  age_at_visit:
+    name: age_at_visit
+    definition_uri: https://w3id.org/davidjohngreen/albinism-schema/age_at_visit
+    from_schema: https://w3id.org/davidjohngreen/albinism-schema
+    slot_uri: albinism_schema:age_at_visit
+    owner: Visit
+    domain_of:
+    - Visit
+    range: float
+  measurements:
+    name: measurements
+    definition_uri: https://w3id.org/davidjohngreen/albinism-schema/measurements
+    from_schema: https://w3id.org/davidjohngreen/albinism-schema
+    slot_uri: albinism_schema:measurements
+    owner: Visit
+    domain_of:
+    - Visit
+    range: Measurement
+    multivalued: true
+    inlined: true
+    inlined_as_list: true
+  value:
+    name: value
+    definition_uri: https://w3id.org/davidjohngreen/albinism-schema/value
+    from_schema: https://w3id.org/davidjohngreen/albinism-schema
+    slot_uri: albinism_schema:value
+    owner: Measurement
+    domain_of:
+    - Measurement
+    range: float
+  assay:
+    name: assay
+    definition_uri: https://w3id.org/davidjohngreen/albinism-schema/assay
+    from_schema: https://w3id.org/davidjohngreen/albinism-schema
+    slot_uri: albinism_schema:assay
+    owner: Measurement
+    domain_of:
+    - Measurement
+    range: string
+  unit:
+    name: unit
+    definition_uri: https://w3id.org/davidjohngreen/albinism-schema/unit
+    from_schema: https://w3id.org/davidjohngreen/albinism-schema
+    slot_uri: albinism_schema:unit
+    owner: Measurement
+    domain_of:
+    - Measurement
+    range: string
+  method:
+    name: method
+    definition_uri: https://w3id.org/davidjohngreen/albinism-schema/method
+    from_schema: https://w3id.org/davidjohngreen/albinism-schema
+    slot_uri: albinism_schema:method
+    owner: Measurement
+    domain_of:
+    - Measurement
+    range: string
 classes:
-  NamedThing:
-    name: NamedThing
-    definition_uri: https://w3id.org/davidjohngreen/albinism-schema/NamedThing
-    description: A generic grouping for any identifiable entity
-    from_schema: https://w3id.org/davidjohngreen/albinism-schema
-    exact_mappings:
-    - schema:Thing
-    slots:
-    - id
-    - name
-    - description
-    class_uri: schema:Thing
-  Person:
-    name: Person
-    definition_uri: https://w3id.org/davidjohngreen/albinism-schema/Person
-    description: Represents a Person
-    from_schema: https://w3id.org/davidjohngreen/albinism-schema
-    is_a: NamedThing
-    slots:
-    - id
-    - name
-    - description
-    - Person_primary_email
-    - birth_date
-    - age_in_years
-    - vital_status
-    slot_usage:
-      primary_email:
-        name: primary_email
-        pattern: ^\S+@[\S+\.]+\S+
-    class_uri: albinism_schema:Person
-  PersonCollection:
-    name: PersonCollection
-    definition_uri: https://w3id.org/davidjohngreen/albinism-schema/PersonCollection
-    description: A holder for Person objects
+  Dataset:
+    name: Dataset
+    definition_uri: https://w3id.org/davidjohngreen/albinism-schema/Dataset
     from_schema: https://w3id.org/davidjohngreen/albinism-schema
     slots:
-    - personCollection__people
-    attributes:
-      people:
-        name: people
-        range: Person
-        multivalued: true
-        inlined_as_list: true
-    class_uri: albinism_schema:PersonCollection
+    - participants
+    class_uri: albinism_schema:Dataset
     tree_root: true
+  Participant:
+    name: Participant
+    definition_uri: https://w3id.org/davidjohngreen/albinism-schema/Participant
+    from_schema: https://w3id.org/davidjohngreen/albinism-schema
+    slots:
+    - id
+    - year_of_birth
+    - sex
+    - visits
+    class_uri: albinism_schema:Participant
+  Visit:
+    name: Visit
+    definition_uri: https://w3id.org/davidjohngreen/albinism-schema/Visit
+    from_schema: https://w3id.org/davidjohngreen/albinism-schema
+    slots:
+    - id
+    - visit_date
+    - age_at_visit
+    - measurements
+    class_uri: albinism_schema:Visit
+  Measurement:
+    name: Measurement
+    definition_uri: https://w3id.org/davidjohngreen/albinism-schema/Measurement
+    from_schema: https://w3id.org/davidjohngreen/albinism-schema
+    slots:
+    - assay
+    - value
+    - unit
+    - method
+    class_uri: albinism_schema:Measurement
 metamodel_version: 1.12.0
 source_file: albinism_schema.yaml
-source_file_date: '2026-12-03T16:45:06'
-source_file_size: 2294
+source_file_date: '2026-12-03T17:27:13'
+source_file_size: 1306
 

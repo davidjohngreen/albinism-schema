@@ -8,7 +8,7 @@
       
       
       
-        <link rel="canonical" href="https://davidjohngreen.github.io/albinism-schema/elements/vital_status/">
+        <link rel="canonical" href="https://davidjohngreen.github.io/albinism-schema/elements/visits/">
       
       
       
@@ -21,7 +21,7 @@
     
     
       
-        <title>Slot: vital_status - albinism-schema</title>
+        <title>Slot: visits - albinism-schema</title>
       
     
     
@@ -74,7 +74,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#slot-vital_status" class="md-skip">
+        <a href="#slot-visits" class="md-skip">
           Skip to content
         </a>
       
@@ -116,7 +116,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Slot: vital_status
+              Slot: visits
             
           </span>
         </div>
@@ -474,10 +474,9 @@
   
 
 
-<h1 id="slot-vital_status">Slot: vital_status</h1>
-<p><em>living or dead status</em></p>
+<h1 id="slot-visits">Slot: visits</h1>
 <div>
-<p>URI: <a href="https://w3id.org/davidjohngreen/albinism-schema/vital_status">albinism_schema:vital_status</a></p>
+<p>URI: <a href="https://w3id.org/davidjohngreen/albinism-schema/visits">albinism_schema:visits</a></p>
 <!-- no inheritance hierarchy -->
 <h2 id="applicable-classes">Applicable Classes</h2>
 <table>
@@ -490,8 +489,8 @@
 </thead>
 <tbody>
 <tr>
-<td><a href="../Person/">Person</a></td>
-<td>Represents a Person</td>
+<td><a href="../Participant/">Participant</a></td>
+<td></td>
 <td>no</td>
 </tr>
 </tbody>
@@ -508,11 +507,29 @@
 <tbody>
 <tr>
 <td>Range</td>
-<td><a href="../PersonStatus/">PersonStatus</a></td>
+<td><a href="../Visit/">Visit</a></td>
 </tr>
 <tr>
 <td>Domain Of</td>
-<td><a href="../Person/">Person</a></td>
+<td><a href="../Participant/">Participant</a></td>
+</tr>
+<tr>
+<td>### Cardinality and Requirements</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Multivalued</td>
+<td>Yes</td>
 </tr>
 </tbody>
 </table>
@@ -532,23 +549,25 @@
 <tbody>
 <tr>
 <td>self</td>
-<td>albinism_schema:vital_status</td>
+<td>albinism_schema:visits</td>
 </tr>
 <tr>
 <td>native</td>
-<td>albinism_schema:vital_status</td>
+<td>albinism_schema:visits</td>
 </tr>
 </tbody>
 </table>
 <h2 id="linkml-source">LinkML Source</h2>
 <details>
-<div class="highlight"><pre><span></span><code><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">vital_status</span>
-<span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">living or dead status</span>
+<div class="highlight"><pre><span></span><code><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">visits</span>
 <span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/davidjohngreen/albinism-schema</span>
 <span class="nt">rank</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1000</span>
 <span class="nt">domain_of</span><span class="p">:</span>
-<span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Person</span>
-<span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">PersonStatus</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Participant</span>
+<span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Visit</span>
+<span class="nt">multivalued</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
+<span class="nt">inlined</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
+<span class="nt">inlined_as_list</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
 </code></pre></div>
 </details>
 </div>
