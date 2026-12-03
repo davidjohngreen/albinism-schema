@@ -1,0 +1,3 @@
+SYNTHETIC NOTE - not a real patient.
+P108, male, born 2010. albinism - type unclear. Single het TYR variant c.650G>A (VUS) found, second allele not identified.
+Nystagmus, reduced acuity 0.6 logMAR, foveal hypoplasia gr 2 R eye.

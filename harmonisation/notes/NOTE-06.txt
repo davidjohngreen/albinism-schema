@@ -1,0 +1,4 @@
+SYNTHETIC NOTE - not a real patient.
+P106 M 2014. X-linked ocular albinism, GPR143 c.25del (hemizygous).
+Normal skin and hair pigmentation for family. Nystagmus present. Iris TIDs present.
+Mother has macular pigment mottling (carrier). VA 0.5 binoc. FH gr 3.

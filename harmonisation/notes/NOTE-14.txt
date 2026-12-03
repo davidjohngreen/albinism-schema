@@ -1,0 +1,3 @@
+SYNTHETIC NOTE - not a real patient.
+P114 M 2020. OCA4 SLC45A2 c.986del homozygous. Seen 2026-04-04.
+VA 0.6 (age 6). FH gr 3. Pit 40um. White-blonde hair.

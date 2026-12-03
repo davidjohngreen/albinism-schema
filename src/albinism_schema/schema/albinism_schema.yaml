@@ -1,10 +1,13 @@
 ---
 id: https://w3id.org/davidjohngreen/albinism-schema
 name: albinism-schema
-title: albinism-schema
+title: Albinism phenotype and biomarker schema
 description: |-
-  Albinism phenotype and biomarker model (synthetic data only).
+  A LinkML schema for harmonised albinism phenotype, biomarker and genotype data.
+  Diseases are bound to MONDO, phenotypes to HPO, anatomy to UBERON, units to UO,
+  zygosity to GENO, evidence to ECO and genes to HGNC. All example data are synthetic.
 license: Apache-2.0
+version: 0.1.0
 see_also:
   - https://davidjohngreen.github.io/albinism-schema
 
@@ -12,65 +15,557 @@ prefixes:
   albinism_schema: https://w3id.org/davidjohngreen/albinism-schema/
   linkml: https://w3id.org/linkml/
   schema: http://schema.org/
+  prov: http://www.w3.org/ns/prov#
+  dcterms: http://purl.org/dc/terms/
+  MONDO: http://purl.obolibrary.org/obo/MONDO_
+  HP: http://purl.obolibrary.org/obo/HP_
+  UBERON: http://purl.obolibrary.org/obo/UBERON_
+  UO: http://purl.obolibrary.org/obo/UO_
+  GENO: http://purl.obolibrary.org/obo/GENO_
+  ECO: http://purl.obolibrary.org/obo/ECO_
+  PATO: http://purl.obolibrary.org/obo/PATO_
+  HGNC: http://identifiers.org/hgnc/
 default_prefix: albinism_schema
 default_range: string
 
 imports:
   - linkml:types
 
+# ---------------------------------------------------------------------------
+# CLASSES
+# ---------------------------------------------------------------------------
 classes:
+
   Dataset:
     tree_root: true
+    description: >-
+      Top-level container. Holds participants and the shared list of variants
+      that genotype records point to.
     slots:
+      - id
+      - title
+      - schema_version
       - participants
+      - variants
+
+  CuratedRecord:
+    abstract: true
+    description: >-
+      Abstract parent for every record that a curator asserts. Children inherit
+      the required provenance slot, so provenance is defined once.
+    slots:
+      - provenance
+
+  Provenance:
+    class_uri: prov:Entity
+    description: Who recorded a fact, when, from what source, and on what evidence.
+    slots:
+      - source_type
+      - source_id
+      - curator
+      - curation_date
+      - evidence
+      - curation_notes
 
   Participant:
+    is_a: CuratedRecord
+    class_uri: schema:Patient
+    description: A synthetic study participant.
     slots:
       - id
       - year_of_birth
       - sex
+      - diagnoses
+      - phenotypic_features
+      - genotypes
       - visits
+    slot_usage:
+      id:
+        pattern: "^albinism_schema:P\\d{3}$"
+
+  Diagnosis:
+    is_a: CuratedRecord
+    description: A clinical or molecular diagnosis of an albinism subtype.
+    slots:
+      - disease
+      - age_at_diagnosis
+
+  PhenotypicFeature:
+    is_a: CuratedRecord
+    description: >-
+      An HPO-coded feature observed in, or explicitly excluded from, a participant.
+    slots:
+      - phenotype
+      - excluded
+      - anatomical_site
+
+  Genotype:
+    is_a: CuratedRecord
+    description: One participant's call at one variant.
+    slots:
+      - variant
+      - zygosity
+
+  Variant:
+    is_a: CuratedRecord
+    description: >-
+      A sequence variant, defined once and referenced by genotype records.
+    slots:
+      - id
+      - gene
+      - transcript
+      - hgvs_c
+      - hgvs_p
+      - acmg_classification
+    slot_usage:
+      id:
+        pattern: "^albinism_schema:VAR\\d{3}$"
 
   Visit:
+    is_a: CuratedRecord
+    description: >-
+      One clinical encounter. Measurements taken at the visit are grouped under
+      it and share its provenance.
     slots:
       - id
       - visit_date
       - age_at_visit
       - measurements
+    slot_usage:
+      id:
+        pattern: "^albinism_schema:V\\d{3}$"
 
   Measurement:
+    description: A single quantitative or graded result from a visit.
     slots:
       - assay
       - value
       - unit
+      - laterality
+      - anatomical_site
       - method
+    rules:
+      - description: Visual acuity must be in logMAR, between -0.3 and 3.0.
+        preconditions:
+          slot_conditions:
+            assay:
+              equals_string: visual_acuity
+        postconditions:
+          slot_conditions:
+            unit:
+              equals_string: logMAR
+            value:
+              minimum_value: -0.3
+              maximum_value: 3.0
+      - description: Foveal pit depth must be in micrometres, between 0 and 250.
+        preconditions:
+          slot_conditions:
+            assay:
+              equals_string: foveal_pit_depth
+        postconditions:
+          slot_conditions:
+            unit:
+              equals_string: micrometre
+            value:
+              minimum_value: 0
+              maximum_value: 250
+      - description: Foveal hypoplasia grade must be a grade from 0 to 4.
+        preconditions:
+          slot_conditions:
+            assay:
+              equals_string: foveal_hypoplasia_grade
+        postconditions:
+          slot_conditions:
+            unit:
+              equals_string: grade
+            value:
+              minimum_value: 0
+              maximum_value: 4
 
+# ---------------------------------------------------------------------------
+# SLOTS
+# ---------------------------------------------------------------------------
 slots:
+
+  # identifiers and containers
   id:
+    description: Unique identifier (a CURIE) for the record.
     identifier: true
     range: uriorcurie
+    slot_uri: schema:identifier
+  title:
+    description: Human-readable title of the dataset.
+    slot_uri: dcterms:title
+  schema_version:
+    description: Version of this schema that the data were curated against.
+    pattern: "^\\d+\\.\\d+\\.\\d+$"
+    required: true
   participants:
+    description: Participants in the dataset.
     range: Participant
     multivalued: true
     inlined_as_list: true
+    required: true
+  variants:
+    description: Shared list of variants; genotypes refer to these by ID.
+    range: Variant
+    multivalued: true
+    inlined_as_list: true
+
+  # provenance
+  provenance:
+    description: Provenance of this record (required on every curated record).
+    range: Provenance
+    required: true
+    inlined: true
+    slot_uri: prov:wasDerivedFrom
+  source_type:
+    description: Type of source document.
+    range: SourceTypeEnum
+    required: true
+  source_id:
+    description: Identifier of the source document, e.g. a synthetic clinic letter ID.
+    required: true
+  curator:
+    description: Curator initials or ORCID.
+    required: true
+    slot_uri: prov:wasAttributedTo
+  curation_date:
+    description: Date the record was curated.
+    range: date
+    required: true
+    slot_uri: prov:generatedAtTime
+  evidence:
+    description: Type of evidence supporting the assertion (ECO).
+    range: EvidenceEnum
+    required: true
+  curation_notes:
+    description: Free-text reasoning, e.g. why a term was chosen.
+
+  # participant
   year_of_birth:
+    description: Year of birth; full date of birth is not stored, to limit identifiability.
     range: integer
+    required: true
+    minimum_value: 1900
+    maximum_value: 2026
   sex:
-    range: string
+    description: Recorded sex.
+    range: SexEnum
+    required: true
+  diagnoses:
+    description: Diagnoses for the participant.
+    range: Diagnosis
+    multivalued: true
+    inlined_as_list: true
+  phenotypic_features:
+    description: Phenotypic features observed or excluded.
+    range: PhenotypicFeature
+    multivalued: true
+    inlined_as_list: true
+  genotypes:
+    description: Genotype calls for the participant.
+    range: Genotype
+    multivalued: true
+    inlined_as_list: true
   visits:
+    description: Clinical visits.
     range: Visit
     multivalued: true
     inlined_as_list: true
-  visit_date:
-    range: date
-  age_at_visit:
+
+  # diagnosis
+  disease:
+    description: Albinism subtype (MONDO).
+    range: AlbinismDiseaseEnum
+    required: true
+  age_at_diagnosis:
+    description: Age in years at diagnosis.
     range: float
+    minimum_value: 0
+    maximum_value: 120
+
+  # phenotypic feature
+  phenotype:
+    description: The phenotypic feature (HPO).
+    range: AlbinismPhenotypeEnum
+    required: true
+  excluded:
+    range: boolean
+    description: >-
+      True if the feature was looked for and is absent. Absent is different
+      from not recorded.
+  anatomical_site:
+    description: Anatomical site (UBERON).
+    range: AnatomyEnum
+
+  # genotype and variant
+  variant:
+    range: Variant
+    required: true
+    inlined: false
+    description: Reference (by ID) to a Variant in the dataset's variants list.
+  zygosity:
+    description: Zygosity of the call (GENO).
+    range: ZygosityEnum
+    required: true
+  gene:
+    description: Gene symbol (HGNC).
+    range: GeneEnum
+    required: true
+  transcript:
+    description: RefSeq transcript, ideally MANE Select.
+    required: true
+    pattern: "^NM_\\d+\\.\\d+$"
+  hgvs_c:
+    description: Coding DNA change in HGVS notation, relative to the transcript.
+    required: true
+    pattern: "^c\\.[0-9*_+\\-]+([ACGT]>[ACGT]|del[ACGT]*|dup[ACGT]*|ins[ACGT]+|delins[ACGT]+)$"
+  hgvs_p:
+    description: Predicted protein change in HGVS notation.
+    pattern: "^p\\.(\\(.*\\)|[A-Z][a-z]{2}\\d+([A-Z][a-z]{2}|Ter|fs.*|\\*|=))$"
+  acmg_classification:
+    description: ACMG/AMP classification of the variant. Illustrative only in this synthetic dataset.
+    range: AcmgClassificationEnum
+    required: true
+
+  # visit and measurement
+  visit_date:
+    description: Date of the visit.
+    range: date
+    required: true
+  age_at_visit:
+    description: Age in years at the visit.
+    range: float
+    required: true
+    minimum_value: 0
+    maximum_value: 120
   measurements:
+    description: Measurements taken at the visit (at least one).
     range: Measurement
     multivalued: true
     inlined_as_list: true
-  value:
-    range: float
+    minimum_cardinality: 1
   assay:
+    description: What was measured.
+    range: AssayEnum
+    required: true
+  value:
+    description: Numeric result.
+    range: float
+    required: true
   unit:
+    description: Unit of the value.
+    range: UnitEnum
+    required: true
+  laterality:
+    description: Eye the measurement refers to.
+    range: LateralityEnum
+    required: true
   method:
+    description: Instrument or test used, e.g. ETDRS chart, OCT.
+
+# ---------------------------------------------------------------------------
+# ENUMS (term IDs checked by scripts/check_terms.py)
+# ---------------------------------------------------------------------------
+enums:
+
+  AlbinismDiseaseEnum:
+    description: Albinism subtypes, bound to MONDO.
+    permissible_values:
+      OCA1A:
+        meaning: MONDO:0008745
+        title: oculocutaneous albinism type 1A
+      OCA1B:
+        meaning: MONDO:0011749
+        title: oculocutaneous albinism type 1B
+      OCA2:
+        meaning: MONDO:0008746
+        title: oculocutaneous albinism type 2
+      OCA3:
+        meaning: MONDO:0008747
+        title: oculocutaneous albinism type 3
+      OCA4:
+        meaning: MONDO:0011683
+        title: oculocutaneous albinism type 4
+      OA1:
+        meaning: MONDO:0021019
+        title: X-linked recessive ocular albinism
+      OCA_unspecified:
+        meaning: MONDO:0018910
+        title: oculocutaneous albinism
+        description: Use when the subtype is not known (broader term).
+
+  AlbinismPhenotypeEnum:
+    description: >-
+      Curated subset of HPO terms used in albinism. All must sit under
+      Phenotypic abnormality (HP:0000118); see EyePhenotypeDynamicEnum.
+    permissible_values:
+      foveal_hypoplasia:
+        meaning: HP:0007750
+        title: Hypoplasia of the fovea
+      nystagmus:
+        meaning: HP:0000639
+        title: Nystagmus
+      iris_transillumination_defect:
+        meaning: HP:0012805
+        title: Iris transillumination defect
+      fundus_hypopigmentation:
+        meaning: HP:0007894
+        title: Fundus hypopigmentation
+      reduced_visual_acuity:
+        meaning: HP:0007663
+        title: Reduced visual acuity
+      strabismus:
+        meaning: HP:0000486
+        title: Strabismus
+      photophobia:
+        meaning: HP:0000613
+        title: Photophobia
+      optic_nerve_misrouting:
+        meaning: HP:0025551
+        title: Optic nerve misrouting
+      skin_hypopigmentation:
+        meaning: HP:0001010
+        title: Hypopigmentation of the skin
+      hair_hypopigmentation:
+        meaning: HP:0005599
+        title: Hypopigmentation of hair
+
+  EyePhenotypeDynamicEnum:
+    description: >-
+      Dynamic enum: any descendant of Abnormality of the eye. Not used as a
+      range yet, because linkml-validate cannot expand it without an ontology
+      backend; scripts/check_terms.py enforces the same rule for the static enum.
+    reachable_from:
+      source_ontology: obo:hp
+      source_nodes:
+        - HP:0000478
+      include_self: false
+      relationship_types:
+        - rdfs:subClassOf
+
+  AnatomyEnum:
+    description: Anatomical sites, bound to UBERON.
+    permissible_values:
+      fovea_centralis:
+        meaning: UBERON:0001786
+      macula_lutea:
+        meaning: UBERON:0000053
+      retina:
+        meaning: UBERON:0000966
+      iris:
+        meaning: UBERON:0001769
+      eye:
+        meaning: UBERON:0000970
+      optic_chiasma:
+        meaning: UBERON:0000959
+      skin_of_body:
+        meaning: UBERON:0002097
+      hair:
+        meaning: UBERON:0001037
+        title: strand of hair
+
+  AssayEnum:
+    description: >-
+      Assays measured. Local terms: no suitable assay term was found in the
+      ontologies checked (see docs/decisions/0002-assay-terms.md).
+    permissible_values:
+      visual_acuity:
+        description: Best-corrected distance visual acuity.
+      foveal_pit_depth:
+        description: Depth of the foveal pit measured on OCT.
+      foveal_hypoplasia_grade:
+        description: Structural grade of foveal hypoplasia on OCT (0 = normal, 1-4).
+
+  UnitEnum:
+    description: Units of measurement, bound to UO where a term exists.
+    permissible_values:
+      logMAR:
+        description: >-
+          Logarithm of the minimum angle of resolution. Local term: not in UO
+          (see docs/decisions/0001-logmar-unit.md).
+      micrometre:
+        meaning: UO:0000017
+        title: micrometer
+      grade:
+        meaning: UO:0000186
+        title: dimensionless unit
+        description: Ordinal grade, recorded as a dimensionless value.
+
+  LateralityEnum:
+    description: Which eye a measurement refers to.
+    permissible_values:
+      left:
+      right:
+      both:
+
+  SexEnum:
+    description: Sex recorded for the participant, bound to PATO.
+    permissible_values:
+      female:
+        meaning: PATO:0000383
+      male:
+        meaning: PATO:0000384
+      unknown:
+
+  ZygosityEnum:
+    description: Zygosity of a genotype call, bound to GENO.
+    permissible_values:
+      heterozygous:
+        meaning: GENO:0000135
+      homozygous:
+        meaning: GENO:0000136
+      hemizygous:
+        meaning: GENO:0000134
+
+  GeneEnum:
+    description: Albinism genes, bound to HGNC.
+    permissible_values:
+      TYR:
+        meaning: HGNC:12442
+      OCA2:
+        meaning: HGNC:8101
+      TYRP1:
+        meaning: HGNC:12450
+      SLC45A2:
+        meaning: HGNC:16472
+      GPR143:
+        meaning: HGNC:20145
+
+  AcmgClassificationEnum:
+    description: ACMG/AMP 2015 five-tier variant classification.
+    permissible_values:
+      pathogenic:
+      likely_pathogenic:
+      uncertain_significance:
+      likely_benign:
+      benign:
+
+  SourceTypeEnum:
+    description: Kind of source document a record was curated from.
+    permissible_values:
+      clinic_letter:
+      genetic_test_report:
+      imaging_report:
+      llm_proposal_reviewed:
+        description: Proposed by an LLM from a free-text note, then reviewed by a curator.
+
+  EvidenceEnum:
+    description: Evidence type, bound to ECO.
+    permissible_values:
+      physical_examination:
+        meaning: ECO:0001246
+        title: physical examination evidence used in manual assertion
+      imaging:
+        meaning: ECO:0001256
+        title: imaging assay evidence used in manual assertion
+      sequencing:
+        meaning: ECO:0007732
+        title: sequencing assay evidence used in manual assertion
+      author_statement:
+        meaning: ECO:0000302
+        title: author statement used in manual assertion
+      curator_inference:
+        meaning: ECO:0000305
+        title: curator inference used in manual assertion

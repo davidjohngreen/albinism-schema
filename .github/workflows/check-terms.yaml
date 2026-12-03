@@ -1,0 +1,36 @@
+---
+name: Check ontology terms
+
+on:  # yamllint disable-line rule:truthy
+  push:
+    branches: [main]
+    paths:
+      - "src/albinism_schema/schema/**"
+      - "scripts/check_terms.py"
+  schedule:
+    - cron: "0 6 * * 1"  # every Monday: catch terms that become obsolete upstream
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  check-terms:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v6.0.2
+        with:
+          persist-credentials: false
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v8.1.0
+        with:
+          python-version: "3.12"
+          enable-cache: true
+          cache-dependency-glob: "uv.lock"
+
+      - name: Install project
+        run: uv sync --group dev
+
+      - name: Check every ontology ID in the schema
+        run: uv run python scripts/check_terms.py src/albinism_schema/schema/albinism_schema.yaml

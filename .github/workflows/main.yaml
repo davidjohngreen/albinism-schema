@@ -53,3 +53,6 @@ jobs:
 
       - name: Run test suite
         run: just test
+
+      - name: Check cross-record consistency of example data
+        run: just consistency

@@ -1,0 +1,601 @@
+# Invalid: a visit must have at least one measurement.
+id: albinism_schema:DS001
+title: Synthetic albinism cohort (example)
+schema_version: 0.1.0
+participants:
+- id: albinism_schema:P001
+  year_of_birth: 2016
+  sex: female
+  provenance:
+    source_type: clinic_letter
+    source_id: CL-001
+    curator: DG
+    curation_date: '2026-11-20'
+    evidence: physical_examination
+  diagnoses:
+  - disease: OCA1A
+    age_at_diagnosis: 1.5
+    provenance:
+      source_type: genetic_test_report
+      source_id: GTR-P001
+      curator: DG
+      curation_date: '2026-11-20'
+      evidence: sequencing
+  phenotypic_features:
+  - phenotype: foveal_hypoplasia
+    anatomical_site: fovea_centralis
+    provenance:
+      source_type: imaging_report
+      source_id: IMG-001
+      curator: DG
+      curation_date: '2026-11-20'
+      evidence: imaging
+  - phenotype: nystagmus
+    provenance:
+      source_type: clinic_letter
+      source_id: CL-001
+      curator: DG
+      curation_date: '2026-11-20'
+      evidence: physical_examination
+  - phenotype: iris_transillumination_defect
+    anatomical_site: iris
+    provenance:
+      source_type: clinic_letter
+      source_id: CL-001
+      curator: DG
+      curation_date: '2026-11-20'
+      evidence: physical_examination
+  - phenotype: skin_hypopigmentation
+    anatomical_site: skin_of_body
+    provenance:
+      source_type: clinic_letter
+      source_id: CL-001
+      curator: DG
+      curation_date: '2026-11-20'
+      evidence: physical_examination
+  - phenotype: hair_hypopigmentation
+    anatomical_site: hair
+    provenance:
+      source_type: clinic_letter
+      source_id: CL-001
+      curator: DG
+      curation_date: '2026-11-20'
+      evidence: physical_examination
+  - phenotype: strabismus
+    excluded: true
+    provenance:
+      source_type: clinic_letter
+      source_id: CL-001
+      curator: DG
+      curation_date: '2026-11-20'
+      evidence: physical_examination
+  genotypes:
+  - variant: albinism_schema:VAR001
+    zygosity: heterozygous
+    provenance:
+      source_type: genetic_test_report
+      source_id: GTR-P001
+      curator: DG
+      curation_date: '2026-11-20'
+      evidence: sequencing
+  - variant: albinism_schema:VAR002
+    zygosity: heterozygous
+    provenance:
+      source_type: genetic_test_report
+      source_id: GTR-P001
+      curator: DG
+      curation_date: '2026-11-20'
+      evidence: sequencing
+  visits:
+  - id: albinism_schema:V001
+    visit_date: '2020-03-01'
+    age_at_visit: 4.2
+    measurements: []
+    provenance:
+      source_type: clinic_letter
+      source_id: CL-001
+      curator: DG
+      curation_date: '2026-11-20'
+      evidence: physical_examination
+  - id: albinism_schema:V002
+    visit_date: '2026-05-10'
+    age_at_visit: 10.4
+    measurements:
+    - assay: visual_acuity
+      value: 0.7
+      unit: logMAR
+      laterality: both
+      method: ETDRS chart
+    - assay: foveal_pit_depth
+      value: 38
+      unit: micrometre
+      laterality: right
+      anatomical_site: fovea_centralis
+      method: OCT
+    - assay: foveal_hypoplasia_grade
+      value: 4
+      unit: grade
+      laterality: right
+      anatomical_site: fovea_centralis
+      method: OCT
+    provenance:
+      source_type: clinic_letter
+      source_id: CL-002
+      curator: DG
+      curation_date: '2026-11-20'
+      evidence: physical_examination
+- id: albinism_schema:P002
+  year_of_birth: 2011
+  sex: male
+  provenance:
+    source_type: clinic_letter
+    source_id: CL-003
+    curator: DG
+    curation_date: '2026-11-20'
+    evidence: physical_examination
+  diagnoses:
+  - disease: OCA1B
+    age_at_diagnosis: 3.0
+    provenance:
+      source_type: genetic_test_report
+      source_id: GTR-P002
+      curator: DG
+      curation_date: '2026-11-20'
+      evidence: sequencing
+  phenotypic_features:
+  - phenotype: foveal_hypoplasia
+    anatomical_site: fovea_centralis
+    provenance:
+      source_type: imaging_report
+      source_id: IMG-003
+      curator: DG
+      curation_date: '2026-11-20'
+      evidence: imaging
+  - phenotype: nystagmus
+    provenance:
+      source_type: clinic_letter
+      source_id: CL-003
+      curator: DG
+      curation_date: '2026-11-20'
+      evidence: physical_examination
+  - phenotype: reduced_visual_acuity
+    provenance:
+      source_type: clinic_letter
+      source_id: CL-003
+      curator: DG
+      curation_date: '2026-11-20'
+      evidence: physical_examination
+  genotypes:
+  - variant: albinism_schema:VAR003
+    zygosity: homozygous
+    provenance:
+      source_type: genetic_test_report
+      source_id: GTR-P002
+      curator: DG
+      curation_date: '2026-11-20'
+      evidence: sequencing
+  visits:
+  - id: albinism_schema:V003
+    visit_date: '2025-09-15'
+    age_at_visit: 14.0
+    measurements:
+    - assay: visual_acuity
+      value: 0.5
+      unit: logMAR
+      laterality: both
+      method: ETDRS chart
+    - assay: foveal_hypoplasia_grade
+      value: 2
+      unit: grade
+      laterality: right
+      anatomical_site: fovea_centralis
+      method: OCT
+    - assay: foveal_pit_depth
+      value: 70
+      unit: micrometre
+      laterality: right
+      anatomical_site: fovea_centralis
+      method: OCT
+    provenance:
+      source_type: clinic_letter
+      source_id: CL-003
+      curator: DG
+      curation_date: '2026-11-20'
+      evidence: physical_examination
+- id: albinism_schema:P003
+  year_of_birth: 2008
+  sex: female
+  provenance:
+    source_type: clinic_letter
+    source_id: CL-004
+    curator: DG
+    curation_date: '2026-11-20'
+    evidence: physical_examination
+  diagnoses:
+  - disease: OCA2
+    age_at_diagnosis: 0.8
+    provenance:
+      source_type: genetic_test_report
+      source_id: GTR-P003
+      curator: DG
+      curation_date: '2026-11-20'
+      evidence: sequencing
+  phenotypic_features:
+  - phenotype: foveal_hypoplasia
+    anatomical_site: fovea_centralis
+    provenance:
+      source_type: imaging_report
+      source_id: IMG-004
+      curator: DG
+      curation_date: '2026-11-20'
+      evidence: imaging
+  - phenotype: nystagmus
+    provenance:
+      source_type: clinic_letter
+      source_id: CL-004
+      curator: DG
+      curation_date: '2026-11-20'
+      evidence: physical_examination
+  - phenotype: photophobia
+    provenance:
+      source_type: clinic_letter
+      source_id: CL-004
+      curator: DG
+      curation_date: '2026-11-20'
+      evidence: physical_examination
+  - phenotype: optic_nerve_misrouting
+    anatomical_site: optic_chiasma
+    provenance:
+      source_type: imaging_report
+      source_id: IMG-004
+      curator: DG
+      curation_date: '2026-11-20'
+      evidence: imaging
+  genotypes:
+  - variant: albinism_schema:VAR004
+    zygosity: homozygous
+    provenance:
+      source_type: genetic_test_report
+      source_id: GTR-P003
+      curator: DG
+      curation_date: '2026-11-20'
+      evidence: sequencing
+  visits:
+  - id: albinism_schema:V004
+    visit_date: '2024-01-22'
+    age_at_visit: 15.9
+    measurements:
+    - assay: visual_acuity
+      value: 0.6
+      unit: logMAR
+      laterality: left
+      method: ETDRS chart
+    - assay: visual_acuity
+      value: 0.62
+      unit: logMAR
+      laterality: right
+      method: ETDRS chart
+    - assay: foveal_hypoplasia_grade
+      value: 3
+      unit: grade
+      laterality: right
+      anatomical_site: fovea_centralis
+      method: OCT
+    provenance:
+      source_type: clinic_letter
+      source_id: CL-004
+      curator: DG
+      curation_date: '2026-11-20'
+      evidence: physical_examination
+- id: albinism_schema:P004
+  year_of_birth: 2019
+  sex: male
+  provenance:
+    source_type: clinic_letter
+    source_id: CL-005
+    curator: DG
+    curation_date: '2026-11-20'
+    evidence: physical_examination
+  diagnoses:
+  - disease: OCA2
+    age_at_diagnosis: 0.5
+    provenance:
+      source_type: genetic_test_report
+      source_id: GTR-P004
+      curator: DG
+      curation_date: '2026-11-20'
+      evidence: sequencing
+  phenotypic_features:
+  - phenotype: nystagmus
+    provenance:
+      source_type: clinic_letter
+      source_id: CL-005
+      curator: DG
+      curation_date: '2026-11-20'
+      evidence: physical_examination
+  - phenotype: iris_transillumination_defect
+    anatomical_site: iris
+    provenance:
+      source_type: clinic_letter
+      source_id: CL-005
+      curator: DG
+      curation_date: '2026-11-20'
+      evidence: physical_examination
+  genotypes:
+  - variant: albinism_schema:VAR004
+    zygosity: heterozygous
+    provenance:
+      source_type: genetic_test_report
+      source_id: GTR-P004
+      curator: DG
+      curation_date: '2026-11-20'
+      evidence: sequencing
+  - variant: albinism_schema:VAR005
+    zygosity: heterozygous
+    provenance:
+      source_type: genetic_test_report
+      source_id: GTR-P004
+      curator: DG
+      curation_date: '2026-11-20'
+      evidence: sequencing
+  visits:
+  - id: albinism_schema:V005
+    visit_date: '2025-06-03'
+    age_at_visit: 6.1
+    measurements:
+    - assay: visual_acuity
+      value: 0.9
+      unit: logMAR
+      laterality: both
+      method: ETDRS chart
+    - assay: foveal_hypoplasia_grade
+      value: 3
+      unit: grade
+      laterality: right
+      anatomical_site: fovea_centralis
+      method: OCT
+    provenance:
+      source_type: clinic_letter
+      source_id: CL-005
+      curator: DG
+      curation_date: '2026-11-20'
+      evidence: physical_examination
+- id: albinism_schema:P005
+  year_of_birth: 2001
+  sex: female
+  provenance:
+    source_type: clinic_letter
+    source_id: CL-006
+    curator: DG
+    curation_date: '2026-11-20'
+    evidence: physical_examination
+  diagnoses:
+  - disease: OCA4
+    age_at_diagnosis: 2.0
+    provenance:
+      source_type: genetic_test_report
+      source_id: GTR-P005
+      curator: DG
+      curation_date: '2026-11-20'
+      evidence: sequencing
+  phenotypic_features:
+  - phenotype: foveal_hypoplasia
+    anatomical_site: fovea_centralis
+    provenance:
+      source_type: imaging_report
+      source_id: IMG-006
+      curator: DG
+      curation_date: '2026-11-20'
+      evidence: imaging
+  - phenotype: fundus_hypopigmentation
+    anatomical_site: retina
+    provenance:
+      source_type: clinic_letter
+      source_id: CL-006
+      curator: DG
+      curation_date: '2026-11-20'
+      evidence: physical_examination
+  genotypes:
+  - variant: albinism_schema:VAR006
+    zygosity: homozygous
+    provenance:
+      source_type: genetic_test_report
+      source_id: GTR-P005
+      curator: DG
+      curation_date: '2026-11-20'
+      evidence: sequencing
+  visits:
+  - id: albinism_schema:V006
+    visit_date: '2023-11-30'
+    age_at_visit: 22.8
+    measurements:
+    - assay: visual_acuity
+      value: 0.4
+      unit: logMAR
+      laterality: both
+      method: ETDRS chart
+    - assay: foveal_pit_depth
+      value: 62
+      unit: micrometre
+      laterality: right
+      anatomical_site: fovea_centralis
+      method: OCT
+    - assay: foveal_hypoplasia_grade
+      value: 2
+      unit: grade
+      laterality: right
+      anatomical_site: fovea_centralis
+      method: OCT
+    provenance:
+      source_type: clinic_letter
+      source_id: CL-006
+      curator: DG
+      curation_date: '2026-11-20'
+      evidence: physical_examination
+- id: albinism_schema:P006
+  year_of_birth: 2014
+  sex: male
+  provenance:
+    source_type: clinic_letter
+    source_id: CL-007
+    curator: DG
+    curation_date: '2026-11-20'
+    evidence: physical_examination
+  diagnoses:
+  - disease: OA1
+    age_at_diagnosis: 4.0
+    provenance:
+      source_type: genetic_test_report
+      source_id: GTR-P006
+      curator: DG
+      curation_date: '2026-11-20'
+      evidence: sequencing
+  phenotypic_features:
+  - phenotype: foveal_hypoplasia
+    anatomical_site: fovea_centralis
+    provenance:
+      source_type: imaging_report
+      source_id: IMG-007
+      curator: DG
+      curation_date: '2026-11-20'
+      evidence: imaging
+  - phenotype: nystagmus
+    provenance:
+      source_type: clinic_letter
+      source_id: CL-007
+      curator: DG
+      curation_date: '2026-11-20'
+      evidence: physical_examination
+  - phenotype: iris_transillumination_defect
+    anatomical_site: iris
+    provenance:
+      source_type: clinic_letter
+      source_id: CL-007
+      curator: DG
+      curation_date: '2026-11-20'
+      evidence: physical_examination
+  - phenotype: skin_hypopigmentation
+    excluded: true
+    anatomical_site: skin_of_body
+    provenance:
+      source_type: clinic_letter
+      source_id: CL-007
+      curator: DG
+      curation_date: '2026-11-20'
+      evidence: physical_examination
+  genotypes:
+  - variant: albinism_schema:VAR007
+    zygosity: hemizygous
+    provenance:
+      source_type: genetic_test_report
+      source_id: GTR-P006
+      curator: DG
+      curation_date: '2026-11-20'
+      evidence: sequencing
+  visits:
+  - id: albinism_schema:V007
+    visit_date: '2026-02-14'
+    age_at_visit: 12.1
+    measurements:
+    - assay: visual_acuity
+      value: 0.5
+      unit: logMAR
+      laterality: both
+      method: ETDRS chart
+    - assay: foveal_hypoplasia_grade
+      value: 3
+      unit: grade
+      laterality: right
+      anatomical_site: fovea_centralis
+      method: OCT
+    provenance:
+      source_type: clinic_letter
+      source_id: CL-007
+      curator: DG
+      curation_date: '2026-11-20'
+      evidence: physical_examination
+variants:
+- id: albinism_schema:VAR001
+  gene: TYR
+  transcript: NM_000372.5
+  hgvs_c: c.1118C>A
+  hgvs_p: p.(Thr373Lys)
+  acmg_classification: pathogenic
+  provenance:
+    source_type: genetic_test_report
+    source_id: GTR-VAR001
+    curator: DG
+    curation_date: '2026-11-20'
+    evidence: sequencing
+- id: albinism_schema:VAR002
+  gene: TYR
+  transcript: NM_000372.5
+  hgvs_c: c.1147G>A
+  hgvs_p: p.(Asp383Asn)
+  acmg_classification: pathogenic
+  provenance:
+    source_type: genetic_test_report
+    source_id: GTR-VAR002
+    curator: DG
+    curation_date: '2026-11-20'
+    evidence: sequencing
+- id: albinism_schema:VAR003
+  gene: TYR
+  transcript: NM_000372.5
+  hgvs_c: c.1217C>T
+  hgvs_p: p.(Pro406Leu)
+  acmg_classification: likely_pathogenic
+  provenance:
+    source_type: genetic_test_report
+    source_id: GTR-VAR003
+    curator: DG
+    curation_date: '2026-11-20'
+    evidence: sequencing
+- id: albinism_schema:VAR004
+  gene: OCA2
+  transcript: NM_000275.3
+  hgvs_c: c.1327G>A
+  hgvs_p: p.(Val443Ile)
+  acmg_classification: pathogenic
+  provenance:
+    source_type: genetic_test_report
+    source_id: GTR-VAR004
+    curator: DG
+    curation_date: '2026-11-20'
+    evidence: sequencing
+- id: albinism_schema:VAR005
+  gene: OCA2
+  transcript: NM_000275.3
+  hgvs_c: c.1441G>A
+  hgvs_p: p.(Ala481Thr)
+  acmg_classification: likely_pathogenic
+  provenance:
+    source_type: genetic_test_report
+    source_id: GTR-VAR005
+    curator: DG
+    curation_date: '2026-11-20'
+    evidence: sequencing
+- id: albinism_schema:VAR006
+  gene: SLC45A2
+  transcript: NM_016180.5
+  hgvs_c: c.986del
+  hgvs_p: p.(Leu329Argfs*5)
+  acmg_classification: likely_pathogenic
+  provenance:
+    source_type: genetic_test_report
+    source_id: GTR-VAR006
+    curator: DG
+    curation_date: '2026-11-20'
+    evidence: sequencing
+- id: albinism_schema:VAR007
+  gene: GPR143
+  transcript: NM_000273.3
+  hgvs_c: c.25del
+  hgvs_p: p.(Ala9Profs*20)
+  acmg_classification: pathogenic
+  provenance:
+    source_type: genetic_test_report
+    source_id: GTR-VAR007
+    curator: DG
+    curation_date: '2026-11-20'
+    evidence: sequencing

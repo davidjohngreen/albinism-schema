@@ -1,0 +1,4 @@
+SYNTHETIC NOTE - not a real patient.
+P112, male 2016. OCA1A, TYR c.1118C>A / c.1147G>A.
+Nystagmus. No photophobia. VA 0.8 log mar. OCT grade 4.
+Previous visit 2022: VA 1.0 logMAR.

@@ -1,0 +1,4 @@
+SYNTHETIC NOTE - not a real patient.
+P107 female 2015. Clinical diagnosis "OCA1" - awaiting genetics.
+Very fair, white eyelashes. Nystagmus, strabismus (L esotropia).
+VA 1.0 logMAR. OCT not tolerated today.

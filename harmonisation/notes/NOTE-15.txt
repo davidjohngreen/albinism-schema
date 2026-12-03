@@ -1,0 +1,3 @@
+SYNTHETIC NOTE - not a real patient.
+P115 F 2007. OCA3? TYRP1 testing requested. Red-brown hair, reddish skin.
+VA 0.2 logMAR. Nystagmus absent. FH grade 1.

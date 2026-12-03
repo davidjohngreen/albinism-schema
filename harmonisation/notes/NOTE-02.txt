@@ -1,0 +1,4 @@
+SYNTHETIC NOTE - not a real patient.
+Pt P102, male, born 2012. Seen 05/2025. Dx: OCA1B - homozygous TYR p.Pro406Leu.
+Hair darkened from white to light brown over childhood. Nystagmus mild.
+VA R 0.5 L 0.6 logMAR. OCT R eye: shallow pit ~70um, FH grade 2.

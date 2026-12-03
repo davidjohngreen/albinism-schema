@@ -1,0 +1,3 @@
+SYNTHETIC NOTE - not a real patient.
+Patient P109 F 2018 - OCA1A. TYR c.1118C>A homozygous. Seen 01/02/2026.
+Photophobic, wears tints. TIDs grade 4 (complete). VA 0.84. FH grade 4, no pit visible.

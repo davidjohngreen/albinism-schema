@@ -1,0 +1,6 @@
+SYNTHETIC NOTE - not a real patient.
+Clinic letter, paeds eye clinic, 12/03/2024. Pt ref P101, F, DOB 2017.
+Known OCA1A (TYR compound het c.1118C>A / c.1147G>A on NGS panel 2019).
+Pale skin, white hair since birth. Horizontal pendular nystagmus. Marked iris TIDs both eyes.
+VA (ETDRS, binoc) 0.8 logMAR. OCT: no foveal pit, grade 4 FH (Leicester).
+No squint.

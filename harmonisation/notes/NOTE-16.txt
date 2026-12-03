@@ -1,0 +1,3 @@
+SYNTHETIC NOTE - not a real patient.
+P116 m 2012. OCA2 compound het (c.1327G>A; c.1441G>A). 
+Visual acuity 20/100 Snellen (US). FH grade 3. Nystagmus present, strabismus absent.

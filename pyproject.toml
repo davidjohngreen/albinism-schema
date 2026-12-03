@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "albinism_schema"
-description = "Albinism diagnostic model."
+description = "Albinism phenotype, biomarker and genotype schema (synthetic data)."
 authors = [
   {name = "David Green", email = "davidjohngreen@protonmail.com"},
 ]

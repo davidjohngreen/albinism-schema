@@ -1,0 +1,4 @@
+SYNTHETIC NOTE - not a real patient.
+P111 F 2013. OCA2. OCA2 c.1441G>A homozygous. 15/09/2025.
+VA right 0.3 left 0.32 logMAR. Pit depth 90 um (R). Grade 1 FH.
+Skin: fair, tans slightly.

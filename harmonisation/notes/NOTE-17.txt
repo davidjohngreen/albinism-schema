@@ -1,0 +1,4 @@
+SYNTHETIC NOTE - not a real patient.
+P117 F 2016. Known OCA1B, TYR p.Pro406Leu homozygous. VA 0.4 logMAR binoc.
+Foveal hypoplasia graded 2. Pit depth 75 micrometres. Mild TIDs.
+Note: second visit planned.

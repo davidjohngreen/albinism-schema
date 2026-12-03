@@ -1,0 +1,4 @@
+SYNTHETIC NOTE - not a real patient.
+P105, F, b. 2001. OCA4 (SLC45A2 homozygous frameshift, c.986del). Seen 30 Nov 2023.
+Fundus hypopigmented, choroidal vessels visible. VA 0.4. Pit depth 62 microns R eye, grade 2.
+No nystagmus on today's exam.

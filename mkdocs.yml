@@ -62,6 +62,12 @@ watch:
 nav:
   - Home: index.md
   - Schema: elements/index.md
+  - ER diagram: er-diagram.md
+  - Curation guideline: curation_guideline.md
+  - Decisions:
+      - logMAR unit: decisions/0001-logmar-unit.md
+      - Assay terms: decisions/0002-assay-terms.md
+      - Unspecified subtype: decisions/0003-unspecified-subtype.md
   - About: about.md
 
 exclude_docs: |
